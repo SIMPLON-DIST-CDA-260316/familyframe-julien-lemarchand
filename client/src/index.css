@@ -18,7 +18,7 @@
   --account-bar-bottom: calc(env(safe-area-inset-top) + var(--account-bar-height) + 1px);
   /* Toasts rise above the tab bar and the home bar while the bar shows (below md). */
   --toast-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + 16px);
-  --radius: 0.625rem;
+  --radius: 0.25rem;
   /* .dark is app-wide (theme.ts): the frame's warm wall, mat and print get their own tokens instead, the same in every palette. */
   --frame-background: oklch(0.14 0.008 60);
   /* Warm off-whites: a cardboard mat, and the glossier white of a print. */

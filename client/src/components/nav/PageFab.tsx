@@ -4,10 +4,10 @@ import { Button } from '@/components/ui/button.tsx'
 import { useHideOnScrollDown } from '@/hooks/useHideOnScrollDown.ts'
 import { cn } from '@/lib/utils.ts'
 
-// pointer-coarse:size-14 beats the Button's coarse h-11. The ring of page colour keeps the
-// button apart from a photo under it, in either theme.
+// pointer-coarse:size-14 beats the Button's coarse h-11. Its shadow alone sets it apart from a
+// photo under it.
 const FAB_CLASSES =
-  'fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(var(--tab-bar-height)_+_env(safe-area-inset-bottom)_+_1rem)] z-20 size-14 rounded-full pointer-coarse:size-14 shadow-lg ring-2 ring-background transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none md:hidden'
+  'fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(var(--tab-bar-height)_+_env(safe-area-inset-bottom)_+_1rem)] z-20 size-14 rounded-full pointer-coarse:size-14 shadow-lg transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none md:hidden'
 
 // Slides below the screen edge; with reduced motion it only disappears. Still focusable: the
 // keyboard reaching it brings it back.
