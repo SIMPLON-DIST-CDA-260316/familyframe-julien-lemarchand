@@ -149,8 +149,8 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.46 0.09 255);
-  --primary-foreground: var(--background);
+  --primary: oklch(0.8 0.12 78);
+  --primary-foreground: oklch(0.24 0.03 60);
   --secondary: oklch(0.945 0.007 75);
   --secondary-foreground: oklch(0.26 0.014 255);
   --muted: var(--secondary);
@@ -161,7 +161,8 @@
   --destructive-foreground: var(--background);
   --border: oklch(0.9 0.007 75);
   --input: var(--border);
-  --ring: var(--primary);
+  /* The gold itself is too pale on the light page for a focus ring to be seen. */
+  --ring: oklch(0.58 0.12 70);
   --frame-accent: oklch(0.82 0.1 78);
   --frame-accent-foreground: oklch(0.24 0.03 60);
 }
@@ -173,8 +174,8 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.76 0.085 252);
-  --primary-foreground: oklch(0.19 0.03 255);
+  --primary: oklch(0.8 0.1 78);
+  --primary-foreground: oklch(0.22 0.03 60);
   --secondary: oklch(0.27 0.011 255);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);

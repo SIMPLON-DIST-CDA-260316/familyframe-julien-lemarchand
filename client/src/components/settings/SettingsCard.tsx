@@ -57,7 +57,12 @@ export function SettingsCard({ save, onSubmit, ...props }: SettingsCardProps): J
         <CardFooter className="flex flex-wrap items-center justify-end gap-3">
           <SaveFeedback save={save} />
           {props.extraActions}
-          <Button type="submit" disabled={save.status === 'saving' || props.isSubmitDisabled}>
+          {/* Outlined: the page holds one card per setting, and four gold buttons would all shout. */}
+          <Button
+            type="submit"
+            variant="outline"
+            disabled={save.status === 'saving' || props.isSubmitDisabled}
+          >
             {save.status === 'saving' ? 'Enregistrement…' : 'Enregistrer'}
           </Button>
         </CardFooter>
