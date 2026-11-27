@@ -48,7 +48,7 @@ async function nullOnPrismaError<Result>(
 }
 
 // MongoDB cannot index "this pair in either order": sorted, the two ids make one key per pair.
-function pairKeyOf(userId: string, otherUserId: string): string {
+export function pairKeyOf(userId: string, otherUserId: string): string {
   return [userId, otherUserId].sort().join(':')
 }
 
