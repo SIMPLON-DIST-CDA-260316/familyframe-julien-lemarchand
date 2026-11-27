@@ -26,6 +26,7 @@ import {
   useSelectedCollection,
 } from '@/hooks/useSelectedCollection.ts'
 import { useViewerParam, type ViewerParam } from '@/hooks/useViewerParam.ts'
+import { LIBRARY_SOURCE, type PhotoSource } from '@/photoSource.ts'
 import type { PendingUpload } from '@/upload/uploadQueue.ts'
 
 type LibraryContentProps = {
@@ -114,12 +115,19 @@ function titleTexts({
   return { name: 'Toutes les photos', subtitle: count }
 }
 
+// A deleted collection plays the library: the frame falls back on its own (R-CAD-81).
+function shownSource(selected: SelectedCollection): PhotoSource {
+  if (selected.status === 'all') return LIBRARY_SOURCE
+  return { kind: 'collection', collectionId: selected.collectionId }
+}
+
 function PageTitle({ selected, library, sheetButtonRef }: PageTitleProps): JSX.Element {
   const { name, subtitle } = titleTexts({ selected, library })
   return (
     <LibraryTitle
       name={name}
       subtitle={subtitle}
+      source={shownSource(selected)}
       sheetButton={
         <CollectionsSheetButton
           name={name}

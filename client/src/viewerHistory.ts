@@ -1,16 +1,23 @@
-// The search parameter that names the open photo: /?photo=<id> on the library, /frame?photo=<id>.
+// The frame's launch page, where one picks the photos to play, and the slideshow it opens.
+export const FRAME_LAUNCH_PATH = '/frame'
+export const FRAME_PLAY_PATH = '/frame/play'
+
+// The search parameter that names the open photo: /?photo=<id> on the library, /frame/play?photo=<id>.
 export const PHOTO_PARAM = 'photo'
 
 // The search parameter that narrows the library to one collection: /?collection=<id>.
 export const COLLECTION_PARAM = 'collection'
 
-// The search parameter that plays a radio on the frame: /frame?radio=<id of its first photo>.
+// The search parameter that plays a radio on the frame: /frame/play?radio=<id of its first photo>.
 export const RADIO_PARAM = 'radio'
 
 // Set on an entry pushed over the library: closing goes back to that entry instead of adding one.
 export const LIBRARY_BELOW_STATE = { isLibraryBelow: true }
 
-export type PhotoPage = '/' | '/frame'
+// Set on a slideshow opened from the launch page: leaving it goes back there.
+export const LAUNCHER_BELOW_STATE = { isLauncherBelow: true }
+
+export type PhotoPage = '/' | typeof FRAME_PLAY_PATH
 
 export function isLibraryBelow(state: unknown): boolean {
   return (
@@ -18,6 +25,15 @@ export function isLibraryBelow(state: unknown): boolean {
     state !== null &&
     'isLibraryBelow' in state &&
     state.isLibraryBelow === true
+  )
+}
+
+export function isLauncherBelow(state: unknown): boolean {
+  return (
+    typeof state === 'object' &&
+    state !== null &&
+    'isLauncherBelow' in state &&
+    state.isLauncherBelow === true
   )
 }
 
@@ -40,5 +56,5 @@ export function withPhotoParam(params: URLSearchParams, photoId: string | null):
 }
 
 export function radioPath(photoId: string): string {
-  return `/frame?${new URLSearchParams({ [RADIO_PARAM]: photoId })}`
+  return `${FRAME_PLAY_PATH}?${new URLSearchParams({ [RADIO_PARAM]: photoId })}`
 }

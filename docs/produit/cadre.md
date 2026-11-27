@@ -6,11 +6,11 @@ Le cadre est la page à laisser affichée en plein écran sur l'appareil posé c
 
 **Ce que l'on peut faire**
 
-- Se connecter sur l'appareil du cadre avec le compte dont on veut afficher les photos, puis ouvrir « Cadre ».
+- Se connecter sur l'appareil du cadre avec le compte dont on veut afficher les photos, puis ouvrir « Cadre » et choisir les photos à faire défiler (voir [Lancer le cadre](#lancer-le-cadre)).
 - Laisser l'appareil allumé : le cadre reste connecté et à jour sans intervention, et l'écran ne se met pas en veille tant que le cadre est affiché.
-- Ouvrir le cadre en plein écran d'un seul toucher, depuis la barre latérale d'un ordinateur (ou la barre d'onglets d'un téléphone), la bibliothèque ou une photo ouverte.
+- Ouvrir le cadre en plein écran d'un seul toucher, depuis la page « Cadre » (barre latérale d'un ordinateur, barre d'onglets d'un téléphone), le bouton lecture ▶ de la bibliothèque ou une photo ouverte.
 - Passer en plein écran avec le bouton « Plein écran » quand le cadre a été ouvert directement (au démarrage de l'appareil, par exemple).
-- Quitter le cadre (✕, Échap ou sortie du plein écran) pour revenir à la bibliothèque, sur la photo qui était affichée.
+- Quitter le cadre (✕, Échap ou sortie du plein écran) pour revenir à la page « Cadre » s'il a été lancé de là, sinon à la bibliothèque, sur la photo qui était affichée.
 
 **Règles**
 
@@ -121,10 +121,36 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 - Choisir une autre vitesse que 5, 10 ou 20 secondes.
 - Retrouver ses réglages sur un autre appareil ou dans un autre navigateur : chaque appareil garde les siens.
 
+## Lancer le cadre
+
+**Ce que l'on peut faire**
+
+- Ouvrir la page « Cadre » depuis la barre latérale d'un ordinateur ou la barre d'onglets d'un téléphone : elle propose « Toute la bibliothèque », « Sélection du jour » et chaque collection, avec un aperçu de leurs photos et leur nombre.
+- Toucher l'un de ces choix pour lancer le cadre en plein écran sur ces photos.
+- Voir, en bas de la page, comment le cadre de cet appareil défile (affichage, vitesse, lecture), et ouvrir « Réglages du cadre » pour les changer.
+
+**Règles**
+
+1. R-CAD-99 · Remplace en partie R-CAD-54 et R-CAD-58 : « Cadre » ouvre une page de lancement au lieu du diaporama. Le diaporama ne démarre que lorsqu'on y choisit des photos.
+2. R-CAD-100 · Choisir des photos sur la page de lancement retient ce choix sur l'appareil (R-CAD-77) et lance le cadre en plein écran. Le choix retenu porte la mention « Dernier choix ». Une collection vide ne peut pas être lancée.
+3. R-CAD-101 · Exception à R-CAD-59 : un cadre lancé depuis la page « Cadre » y ramène quand on le quitte, quelle que soit la façon. Sans photo à montrer, son bouton de sortie s'appelle « Retour au choix des photos ».
+4. R-CAD-102 · Le bouton lecture ▶ de la bibliothèque lance ce qu'elle affiche : la collection ouverte, sinon toute la bibliothèque. Ce choix est retenu comme les autres.
+5. R-CAD-103 · Si la sélection du jour n'a pas pu être chargée, la page l'indique mais le choix reste possible : le cadre lit alors toute la bibliothèque (R-CAD-89).
+
+**Messages affichés**
+
+| Situation                                  | Message                                                                                   |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| En-tête                                    | « Cadre » — « Choisissez les photos à faire défiler : le cadre se lance en plein écran. » |
+| Sélection du jour                          | « 20 photos, tirées au hasard chaque jour »                                               |
+| Sélection du jour indisponible (R-CAD-103) | « Indisponible pour le moment »                                                           |
+| Réglages de l'appareil                     | « Sur cet appareil : Ajusté · 10 s · Dans l'ordre » et « Réglages du cadre »              |
+
 ## Choisir les photos du cadre
 
 **Ce que l'on peut faire**
 
+- Choisir les photos en lançant le cadre depuis la page « Cadre » (voir [Lancer le cadre](#lancer-le-cadre)).
 - Dans le menu « … » du diaporama, « Photos », choisir « Toute la bibliothèque », « Sélection du jour » (voir [Sélection du jour](#sélection-du-jour)) ou l'une de ses collections.
 - Faire ce choix depuis la page « Préférences », encart « Cadre de cet appareil » (voir [preferences.md](preferences.md#cadre-de-cet-appareil)).
 - Depuis la bibliothèque, afficher une collection et choisir « Lire sur le cadre » dans son menu « … », à droite du bouton « Ajouter » : le cadre s'ouvre en plein écran sur elle (voir [collections.md](collections.md)).

@@ -1,8 +1,10 @@
 import { FolderIcon, ImagesIcon, MailIcon, TriangleAlertIcon } from 'lucide-react'
 import type { JSX } from 'react'
+import { useLocation } from 'react-router'
 import { FullscreenButton } from '@/components/frame/FullscreenButton.tsx'
 import { Button } from '@/components/ui/button.tsx'
 import { cn } from '@/lib/utils.ts'
+import { isLauncherBelow } from '@/viewerHistory.ts'
 
 // Why the frame shows no photo: each case needs its own words.
 // unopened: nothing in the library yet, but friends' photos wait to be discovered.
@@ -64,6 +66,7 @@ export function FrameStatusScreen({
   onLeave,
 }: FrameStatusScreenProps): JSX.Element {
   const Icon = STATUS_ICONS[status]
+  const isFromLauncher = isLauncherBelow(useLocation().state)
   return (
     <main
       className={cn(
@@ -80,7 +83,7 @@ export function FrameStatusScreen({
         <StatusMessage status={status} />
         {/* Without photos there is no slideshow, and so no ✕: this is the way out. */}
         <Button variant="outline" size="lg" className="mt-4" onClick={onLeave}>
-          Retour à la bibliothèque
+          {isFromLauncher ? 'Retour au choix des photos' : 'Retour à la bibliothèque'}
         </Button>
       </div>
     </main>

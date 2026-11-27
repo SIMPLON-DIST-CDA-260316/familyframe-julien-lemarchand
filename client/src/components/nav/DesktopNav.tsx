@@ -14,9 +14,9 @@ export function DesktopNav(): JSX.Element {
   const items = useNavItems()
   return (
     <nav aria-label="Navigation principale" className="flex flex-col gap-0.5">
-      {items.map(({ to, label, icon: Icon, onClick }) => (
+      {items.map(({ to, label, icon: Icon }) => (
         // end: "/" would otherwise stay active on every page.
-        <NavLink key={to} to={to} end className={navLinkClasses} onClick={onClick}>
+        <NavLink key={to} to={to} end className={navLinkClasses}>
           <Icon aria-hidden className="size-4" />
           {label}
         </NavLink>

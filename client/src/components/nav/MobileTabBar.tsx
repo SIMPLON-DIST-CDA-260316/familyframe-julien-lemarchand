@@ -1,13 +1,13 @@
 import { ImagesIcon, type LucideIcon, MonitorIcon, SendIcon, UsersIcon } from 'lucide-react'
 import type { JSX } from 'react'
-import { NavLink, useLocation } from 'react-router'
-import { enterFullscreen } from '@/fullscreen.ts'
-import { LIBRARY_BELOW_STATE } from '@/viewerHistory.ts'
+import { NavLink } from 'react-router'
+import { FRAME_LAUNCH_PATH } from '@/viewerHistory.ts'
 
 type Tab = { to: string; label: string; icon: LucideIcon }
 
 const LIBRARY_TAB: Tab = { to: '/', label: 'Bibliothèque', icon: ImagesIcon }
 const SEND_TAB: Tab = { to: '/send', label: 'Envoyer', icon: SendIcon }
+const FRAME_TAB: Tab = { to: FRAME_LAUNCH_PATH, label: 'Cadre', icon: MonitorIcon }
 const FRIENDS_TAB: Tab = { to: '/friends', label: 'Amis', icon: UsersIcon }
 
 // NavLink sets aria-current="page" on the active tab: the styles read it.
@@ -28,25 +28,6 @@ function TabLink({ to, label, icon: Icon }: Tab): JSX.Element {
   )
 }
 
-// Full screen is asked in the click itself: browsers grant it only during a user gesture. From
-// the library, the state lets leaving the frame go back to that library entry, as « Mode cadre ».
-function FrameTabLink(): JSX.Element {
-  const { pathname } = useLocation()
-  return (
-    <NavLink
-      to="/frame"
-      state={pathname === '/' ? LIBRARY_BELOW_STATE : null}
-      onClick={enterFullscreen}
-      className={TAB_CLASSES}
-    >
-      <span className={ICON_PILL_CLASSES}>
-        <MonitorIcon aria-hidden className="size-5" />
-      </span>
-      Cadre
-    </NavLink>
-  )
-}
-
 // Below md only: a phone's thumb reaches the bottom edge, not a menu in the top corner. The
 // account is not a tab: it is set once, from the avatar menu at the top.
 export function MobileTabBar(): JSX.Element {
@@ -63,7 +44,7 @@ export function MobileTabBar(): JSX.Element {
           <TabLink {...SEND_TAB} />
         </li>
         <li>
-          <FrameTabLink />
+          <TabLink {...FRAME_TAB} />
         </li>
         <li>
           <TabLink {...FRIENDS_TAB} />

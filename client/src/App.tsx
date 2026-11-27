@@ -9,6 +9,7 @@ import { AppSidebar } from './components/nav/AppSidebar.tsx'
 import { MobileTabBar } from './components/nav/MobileTabBar.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
 import AdminInvitationsPage from './pages/AdminInvitationsPage.tsx'
+import FrameLaunchPage from './pages/FrameLaunchPage.tsx'
 import FramePage from './pages/FramePage.tsx'
 import FriendsPage from './pages/FriendsPage.tsx'
 import InvitePage from './pages/InvitePage.tsx'
@@ -18,6 +19,7 @@ import NotFoundPage from './pages/NotFoundPage.tsx'
 import SendPage from './pages/SendPage.tsx'
 import SettingsPage from './pages/SettingsPage.tsx'
 import { UploadsProvider } from './upload/UploadsProvider.tsx'
+import { FRAME_LAUNCH_PATH, FRAME_PLAY_PATH } from './viewerHistory.ts'
 
 // One layout route guards every logged-in page, instead of wrapping each one. The collections
 // load once for all of them: the library, the menus and the frame show the same list. The upload
@@ -34,7 +36,7 @@ function LoggedInLayout(): JSX.Element {
   )
 }
 
-// The frame is full screen: only the other pages get the sidebar (computer) or the account bar
+// The slideshow is full screen: only the other pages get the sidebar (computer) or the account bar
 // (phone). A phone held sideways puts its notch on a side: the pages stay clear of it.
 function AccountBarLayout(): JSX.Element {
   return (
@@ -69,10 +71,11 @@ function AppRoutes(): JSX.Element {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/invite/:token" element={<InvitePage />} />
       <Route element={<LoggedInLayout />}>
-        <Route path="/frame" element={<FramePage />} />
+        <Route path={FRAME_PLAY_PATH} element={<FramePage />} />
         <Route element={<AccountBarLayout />}>
           <Route element={<TabBarLayout />}>
             <Route path="/" element={<LibraryPage />} />
+            <Route path={FRAME_LAUNCH_PATH} element={<FrameLaunchPage />} />
             <Route path="/send" element={<SendPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
