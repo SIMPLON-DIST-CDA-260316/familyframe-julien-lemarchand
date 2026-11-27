@@ -93,14 +93,9 @@ function LibraryBody(props: LibraryBodyProps): JSX.Element {
   )
 }
 
-type TitleRefs = {
-  // « Toutes les photos » in the sidebar, the title button on a phone: once the shown collection
-  // is deleted, the shown one takes focus.
-  allPhotosRef: RefObject<HTMLAnchorElement | null>
+type PageTitleProps = Pick<LibraryContentProps, 'selected' | 'library'> & {
   sheetButtonRef: RefObject<HTMLButtonElement | null>
 }
-
-type PageTitleProps = Pick<LibraryContentProps, 'selected' | 'library'> & TitleRefs
 
 type TitleTexts = { name: string; subtitle: string | null }
 
@@ -120,14 +115,8 @@ function titleTexts({
   return { name: 'Toutes les photos', subtitle: count }
 }
 
-function PageTitle({
-  selected,
-  library,
-  allPhotosRef,
-  sheetButtonRef,
-}: PageTitleProps): JSX.Element {
+function PageTitle({ selected, library, sheetButtonRef }: PageTitleProps): JSX.Element {
   const { name, subtitle } = titleTexts({ selected, library })
-  const fallbackRefs = [allPhotosRef, sheetButtonRef]
   return (
     <LibraryTitle
       name={name}
@@ -138,11 +127,6 @@ function PageTitle({
           selectedId={selectedCollectionId(selected)}
           buttonRef={sheetButtonRef}
         />
-      }
-      actions={
-        selected.status === 'found' && (
-          <CollectionActions collection={selected.collection} fallbackRefs={fallbackRefs} />
-        )
       }
     />
   )
@@ -155,7 +139,14 @@ function LibraryContent(props: LibraryContentProps): JSX.Element {
   const { selected, library, onAdd, addButtonRef } = props
   const allPhotosRef = useRef<HTMLAnchorElement>(null)
   const sheetButtonRef = useRef<HTMLButtonElement>(null)
-  const refs = { allPhotosRef, sheetButtonRef }
+  // « Toutes les photos » in the sidebar, the title button on a phone: once the shown collection
+  // is deleted, the one on screen takes focus.
+  const menu = selected.status === 'found' && (
+    <CollectionActions
+      collection={selected.collection}
+      fallbackRefs={[allPhotosRef, sheetButtonRef]}
+    />
+  )
   return (
     <div className="flex gap-8">
       <CollectionsSidebar selectedId={selectedCollectionId(selected)} allPhotosRef={allPhotosRef} />
@@ -164,11 +155,14 @@ function LibraryContent(props: LibraryContentProps): JSX.Element {
             above the photos it acts on. */}
         <LibraryMail />
         <LibraryHeader
-          title={<PageTitle selected={selected} library={library} {...refs} />}
+          title={
+            <PageTitle selected={selected} library={library} sheetButtonRef={sheetButtonRef} />
+          }
           layout={layout}
           onLayoutChange={setLayout}
           onAdd={onAdd}
           addButtonRef={addButtonRef}
+          menu={menu}
         />
         <LibraryBody {...props} layout={layout} />
       </div>

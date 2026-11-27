@@ -100,7 +100,7 @@ Le menu à trois traits a laissé sa place à la barre d'onglets (R-APP-60) et a
 2. R-APP-79 · Remplace R-APP-57 pour la couleur de la barre du navigateur : une fois la page chargée, la barre autour de l'adresse prend la couleur de fond de l'application, selon le thème choisi (« Sombre » sur un appareil réglé en clair donne une barre sombre) et selon les couleurs choisies.
 3. R-APP-80 · Les couleurs se choisissent indépendamment du thème : « Encre » et « Actuelle » existent en clair et en sombre. Le choix s'applique immédiatement à toute l'application, cadre compris.
 4. R-APP-81 · Comme le thème (R-APP-33), le choix est retenu sur cet appareil et dans ce navigateur seulement. Si l'appareil ne permet pas de le retenir, il vaut jusqu'à la fermeture de la page, puis l'application revient à « Encre ».
-5. R-APP-84 · Avec « Encre », les boutons principaux prennent le doré du cadre, au lieu du bleu ardoise. Le doré reste réservé aux actions principales : les boutons secondaires, comme « Enregistrer » dans les réglages ou « Découvrir » sur l'annonce des photos reçues, n'ont qu'un contour.
+5. R-APP-84 · Avec « Encre », les boutons principaux prennent le doré du cadre, au lieu du bleu ardoise. Le doré reste réservé aux actions principales : les boutons secondaires, comme « Enregistrer » dans les réglages ou « Découvrir » sur l'annonce des photos reçues, n'ont qu'un contour. Dans la bibliothèque, « Mode cadre » devient un simple bouton lecture ▶ doré, placé juste après le titre.
 
 **Messages affichés**
 
