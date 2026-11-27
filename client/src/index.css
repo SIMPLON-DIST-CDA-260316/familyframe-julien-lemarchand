@@ -14,8 +14,6 @@
   --tab-bar-height: 4rem;
   /* The account bar's row, under the notch: what sticks below it starts there. */
   --account-bar-height: 3.75rem;
-  /* Where the bar ends: the notch above its row, the row, its 1px bottom border. */
-  --account-bar-bottom: calc(env(safe-area-inset-top) + var(--account-bar-height) + 1px);
   /* Toasts rise above the tab bar and the home bar while the bar shows (below md). */
   --toast-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + 16px);
   --radius: 0.25rem;
@@ -94,10 +92,10 @@
 }
 
 @theme {
-  /* Page widths, as max-w-page and max-w-reading. The account bar and every page share the first,
-     so a title always starts under the logo; forms and lists keep to the second. */
-  --container-page: 64rem;
-  --container-reading: 42rem;
+  /* Page widths, as max-w-page and max-w-reading: the photos take the first, forms and lists the
+     second, narrow enough for their rows to stay easy to scan. */
+  --container-page: 80rem;
+  --container-reading: 46rem;
 
   /* As long as the longest slideshow interval, so the drift never stops on screen. */
   --animate-ken-burns: ken-burns 20s ease-out forwards;

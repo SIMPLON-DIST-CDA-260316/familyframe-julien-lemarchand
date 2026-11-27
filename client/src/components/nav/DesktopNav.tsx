@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils.ts'
 
 function navLinkClasses({ isActive }: { isActive: boolean }): string {
   return cn(
-    'flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground',
+    'flex items-center gap-3 rounded-md px-2 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground',
     isActive && 'bg-muted text-foreground',
   )
 }
@@ -13,7 +13,7 @@ function navLinkClasses({ isActive }: { isActive: boolean }): string {
 export function DesktopNav(): JSX.Element {
   const items = useNavItems()
   return (
-    <nav className="hidden items-center gap-1 md:flex">
+    <nav aria-label="Navigation principale" className="flex flex-col gap-0.5">
       {items.map(({ to, label, icon: Icon, onClick }) => (
         // end: "/" would otherwise stay active on every page.
         <NavLink key={to} to={to} end className={navLinkClasses} onClick={onClick}>

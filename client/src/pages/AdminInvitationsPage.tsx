@@ -2,7 +2,7 @@ import { type JSX, useState } from 'react'
 import { InvitationForm } from '@/components/admin/InvitationForm.tsx'
 import { InvitationLink } from '@/components/admin/InvitationLink.tsx'
 import { InvitationList } from '@/components/admin/InvitationList.tsx'
-import { PageMain, ReadingColumn } from '@/components/layout/PageMain.tsx'
+import { PageMain } from '@/components/layout/PageMain.tsx'
 import { BackToLibraryLink } from '@/components/library/BackToLibraryLink.tsx'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card.tsx'
 import { useInvitations } from '@/hooks/useInvitations.ts'
@@ -37,29 +37,27 @@ export default function AdminInvitationsPage(): JSX.Element {
   const { invitations, isLoading, error, reload } = useInvitations()
 
   return (
-    <PageMain className="pb-10">
+    <PageMain width="reading" className="pb-10">
       <header className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">Invitations</h1>
         <p className="text-sm text-muted-foreground">
           Créez un lien pour inviter un proche dans FamilyFrame.
         </p>
       </header>
-      <ReadingColumn>
-        <CreationCard onCreated={reload} />
-        <Card>
-          <CardHeader>
-            <CardTitle>Invitations envoyées</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <InvitationList
-              invitations={invitations}
-              isLoading={isLoading}
-              error={error}
-              onRetry={reload}
-            />
-          </CardContent>
-        </Card>
-      </ReadingColumn>
+      <CreationCard onCreated={reload} />
+      <Card>
+        <CardHeader>
+          <CardTitle>Invitations envoyées</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <InvitationList
+            invitations={invitations}
+            isLoading={isLoading}
+            error={error}
+            onRetry={reload}
+          />
+        </CardContent>
+      </Card>
     </PageMain>
   )
 }

@@ -6,7 +6,7 @@ Une collection est une liste de photos de sa bibliothèque, rangées sous un nom
 
 **Ce que l'on peut faire**
 
-- Voir ses collections dans la bibliothèque : dans la colonne de gauche sur un ordinateur, en touchant le titre de la page sur un téléphone (voir [Parcourir une collection](#parcourir-une-collection)).
+- Voir ses collections dans la bibliothèque : dans la barre latérale sur un ordinateur, sous les pages, en touchant le titre de la page sur un téléphone (voir [Parcourir une collection](#parcourir-une-collection)).
 - Créer une collection avec le « + » placé à côté de « Collections » (ordinateur) ou avec « Nouvelle collection », en bas de la liste (téléphone).
 - Depuis le menu « … » de la collection affichée, à droite du bouton « Ajouter », la lire sur le cadre de cet appareil, la renommer ou la supprimer.
 

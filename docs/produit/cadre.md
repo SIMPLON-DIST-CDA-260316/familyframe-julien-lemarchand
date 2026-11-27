@@ -8,7 +8,7 @@ Le cadre est la page à laisser affichée en plein écran sur l'appareil posé c
 
 - Se connecter sur l'appareil du cadre avec le compte dont on veut afficher les photos, puis ouvrir « Cadre ».
 - Laisser l'appareil allumé : le cadre reste connecté et à jour sans intervention, et l'écran ne se met pas en veille tant que le cadre est affiché.
-- Ouvrir le cadre en plein écran d'un seul toucher, depuis la barre du haut (ou la barre d'onglets d'un téléphone), la bibliothèque ou une photo ouverte.
+- Ouvrir le cadre en plein écran d'un seul toucher, depuis la barre latérale d'un ordinateur (ou la barre d'onglets d'un téléphone), la bibliothèque ou une photo ouverte.
 - Passer en plein écran avec le bouton « Plein écran » quand le cadre a été ouvert directement (au démarrage de l'appareil, par exemple).
 - Quitter le cadre (✕, Échap ou sortie du plein écran) pour revenir à la bibliothèque, sur la photo qui était affichée.
 

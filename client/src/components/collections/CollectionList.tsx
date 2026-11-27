@@ -1,5 +1,5 @@
 import { CheckIcon, FolderIcon, ImagesIcon, PlusIcon } from 'lucide-react'
-import type { JSX, ReactNode, RefObject } from 'react'
+import type { JSX, ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useCollections } from '@/collections/CollectionsContext.ts'
 import type { Collection } from '@/collections/collection.ts'
@@ -20,8 +20,6 @@ type CollectionListProps = {
   onCreate: () => void
   // The sheet closes once a choice is made; the sidebar stays.
   onChoose?: () => void
-  // The page focuses it once the shown collection is deleted.
-  allPhotosRef?: RefObject<HTMLAnchorElement | null>
 }
 
 type EntryProps = {
@@ -34,7 +32,6 @@ type EntryProps = {
   // On the right on a computer: the number alone.
   count: number | null
   onChoose?: () => void
-  linkRef?: RefObject<HTMLAnchorElement | null>
 }
 
 // Its newest photo, or a neutral folder while it is empty. alt="": the name beside it says it.
@@ -62,7 +59,6 @@ function EntryText({ name, detail }: Pick<EntryProps, 'name' | 'detail'>): JSX.E
 function Entry({ collectionId, isSelected, cover, count, ...props }: EntryProps): JSX.Element {
   return (
     <Link
-      ref={props.linkRef}
       to={libraryPath(collectionId)}
       aria-current={isSelected ? 'page' : undefined}
       title={props.name}
@@ -139,6 +135,18 @@ function NewCollectionRow({ onCreate }: Pick<CollectionListProps, 'onCreate'>): 
   )
 }
 
+// The computer's sidebar lists the collections under its pages: « Ma bibliothèque » stands for
+// « Toutes les photos » there.
+export function CollectionSection({ onCreate, ...props }: CollectionListProps): JSX.Element {
+  return (
+    <>
+      <CollectionsLabel onCreate={onCreate} />
+      <CollectionEntries {...props} />
+      <NewCollectionRow onCreate={onCreate} />
+    </>
+  )
+}
+
 // « Toutes les photos » shows no count: the API sends no total for the whole library.
 export function CollectionList({ onCreate, ...props }: CollectionListProps): JSX.Element {
   return (
@@ -151,11 +159,8 @@ export function CollectionList({ onCreate, ...props }: CollectionListProps): JSX
         detail={null}
         count={null}
         onChoose={props.onChoose}
-        linkRef={props.allPhotosRef}
       />
-      <CollectionsLabel onCreate={onCreate} />
-      <CollectionEntries {...props} />
-      <NewCollectionRow onCreate={onCreate} />
+      <CollectionSection onCreate={onCreate} {...props} />
     </div>
   )
 }
