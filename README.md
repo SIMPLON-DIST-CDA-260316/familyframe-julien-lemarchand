@@ -46,6 +46,8 @@ Deux fichiers Compose :
 
 Dans les deux cas, avant de démarrer l'API, son `pre_start` prépare la base : `pnpm db:push` crée les index, puis en dev seulement `pnpm db:seed --if-empty` crée les comptes de test si la base est vide.
 
+L'ordre de démarrage suit les healthchecks : l'API attend une base prête à écrire, le client attend une API qui répond sur `/api/health`.
+
 ### Lancer en dev
 
 ```bash
