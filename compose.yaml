@@ -31,7 +31,8 @@ services:
         condition: service_healthy
         restart: true
     build:
-      context: ./server
+      context: . # la racine : le lockfile du monorepo y est
+      dockerfile: server/Dockerfile
       target: main
     image: ff-server:1.0.0
     pre_start:
@@ -47,7 +48,8 @@ services:
     depends_on:
       - api
     build:
-      context: ./client
+      context: . # la racine : le lockfile du monorepo y est
+      dockerfile: client/Dockerfile
       target: main
     image: ff-client:1.0.0
     ports:

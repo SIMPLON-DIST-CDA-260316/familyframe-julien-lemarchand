@@ -15,7 +15,7 @@ services:
       - 3000:3000 # Bruno / curl en direct ; en prod, l'api passe par le proxy du client (5180/api)
       - 5555:5555 # pour exposer prisma studio
     volumes:
-      - ./server/src:/app/src
+      - ./server/src:/app/server/src
     environment:
       - CHOKIDAR_USEPOLLING=true
 
@@ -24,6 +24,6 @@ services:
       target: dev # serveur Vite avec live reload
     image: ff-client:dev
     volumes:
-      - ./client/src:/app/src
+      - ./client/src:/app/client/src
     environment:
       - CHOKIDAR_USEPOLLING=true
