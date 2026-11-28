@@ -182,7 +182,7 @@ La page « Envoyer » garde la trace de ce que l'on a envoyé, comme le dossier 
 
 **Ce que l'on peut faire**
 
-- Ouvrir la page « Envoyer » par l'onglet du même nom sur un téléphone, ou par « Envoyer » dans la barre du haut sur un ordinateur.
+- Ouvrir la page « Envoyer » par l'onglet du même nom sur un téléphone, ou par « Envoyer » dans la barre latérale sur un ordinateur.
 - Revoir ses envois, du plus récent au plus ancien : la photo en petit, à qui elle est partie, quand, et le message s'il y en avait un.
 - Afficher les envois plus anciens.
 - Retirer un envoi de son historique.

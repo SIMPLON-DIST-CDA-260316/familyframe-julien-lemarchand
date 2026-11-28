@@ -8,7 +8,7 @@ Le cadre est la page à laisser affichée en plein écran sur l'appareil posé c
 
 - Se connecter sur l'appareil du cadre avec le compte dont on veut afficher les photos, puis ouvrir « Cadre ».
 - Laisser l'appareil allumé : le cadre reste connecté et à jour sans intervention, et l'écran ne se met pas en veille tant que le cadre est affiché.
-- Ouvrir le cadre en plein écran d'un seul toucher, depuis la barre du haut (ou la barre d'onglets d'un téléphone), la bibliothèque ou une photo ouverte.
+- Ouvrir le cadre en plein écran d'un seul toucher, depuis la barre latérale d'un ordinateur (ou la barre d'onglets d'un téléphone), la bibliothèque ou une photo ouverte.
 - Passer en plein écran avec le bouton « Plein écran » quand le cadre a été ouvert directement (au démarrage de l'appareil, par exemple).
 - Quitter le cadre (✕, Échap ou sortie du plein écran) pour revenir à la bibliothèque, sur la photo qui était affichée.
 
@@ -127,7 +127,7 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 
 - Dans le menu « … » du diaporama, « Photos », choisir « Toute la bibliothèque », « Sélection du jour » (voir [Sélection du jour](#sélection-du-jour)) ou l'une de ses collections.
 - Faire ce choix depuis la page « Préférences », encart « Cadre de cet appareil » (voir [preferences.md](preferences.md#cadre-de-cet-appareil)).
-- Depuis la bibliothèque, afficher une collection et choisir « Lire sur le cadre » dans le menu « … » placé à côté de son nom : le cadre s'ouvre en plein écran sur elle (voir [collections.md](collections.md)).
+- Depuis la bibliothèque, afficher une collection et choisir « Lire sur le cadre » dans son menu « … », à droite du bouton « Ajouter » : le cadre s'ouvre en plein écran sur elle (voir [collections.md](collections.md)).
 
 **Règles**
 

@@ -31,7 +31,7 @@ Comment on se déplace dans l'application, comment on choisit son thème et ses 
 
 **Ce que l'on peut faire**
 
-- Ouvrir le menu en touchant le rond de son profil (sa photo, ou son initiale), à droite de la barre du haut, sur un ordinateur comme sur un téléphone.
+- Ouvrir le menu en touchant le rond de son profil (sa photo, ou son initiale) : en bas de la barre latérale sur un ordinateur, à droite de la barre du haut sur un téléphone.
 - Y voir son nom, son adresse e-mail et, pour l'administrateur, la mention « Admin ».
 - Y ouvrir ses « Préférences », choisir son thème et ses couleurs, et se déconnecter.
 - Sur un téléphone, pour l'administrateur, y ouvrir aussi « Invitations ».
@@ -91,7 +91,7 @@ Le menu à trois traits a laissé sa place à la barre d'onglets (R-APP-60) et a
 
 **Ce que l'on peut faire**
 
-- Profiter des couleurs « Encre » : un bleu ardoise pour les boutons principaux, sur un fond papier légèrement chaud, en clair comme en sombre.
+- Profiter des couleurs « Encre » : un doré chaud pour les boutons principaux, sur un fond papier légèrement chaud, en clair comme en sombre.
 - Choisir, dans le menu du compte, sur la ligne « Palette » : « Encre » ou « Actuelle ».
 
 **Règles**
@@ -100,6 +100,7 @@ Le menu à trois traits a laissé sa place à la barre d'onglets (R-APP-60) et a
 2. R-APP-79 · Remplace R-APP-57 pour la couleur de la barre du navigateur : une fois la page chargée, la barre autour de l'adresse prend la couleur de fond de l'application, selon le thème choisi (« Sombre » sur un appareil réglé en clair donne une barre sombre) et selon les couleurs choisies.
 3. R-APP-80 · Les couleurs se choisissent indépendamment du thème : « Encre » et « Actuelle » existent en clair et en sombre. Le choix s'applique immédiatement à toute l'application, cadre compris.
 4. R-APP-81 · Comme le thème (R-APP-33), le choix est retenu sur cet appareil et dans ce navigateur seulement. Si l'appareil ne permet pas de le retenir, il vaut jusqu'à la fermeture de la page, puis l'application revient à « Encre ».
+5. R-APP-84 · Avec « Encre », les boutons principaux prennent le doré du cadre, au lieu du bleu ardoise. Le doré reste réservé aux actions principales : les boutons secondaires, comme « Enregistrer » dans les réglages ou « Découvrir » sur l'annonce des photos reçues, n'ont qu'un contour. Dans la bibliothèque, « Mode cadre » devient un simple bouton lecture ▶ doré, placé juste après le titre.
 
 **Messages affichés**
 
@@ -250,6 +251,9 @@ Aucun message : les mots « Installer » ou « Ajouter à l'écran d'accueil » 
 11. R-APP-77 · Les courtes notifications passent au-dessus du bouton rond (R-APP-76) tant qu'il est visible, sur chaque page qui en a un, et pas seulement dans la bibliothèque (R-APP-66) ; quand il s'efface au défilement, elles redescendent juste au-dessus de la barre d'onglets.
 12. R-APP-82 · Remplacée en partie (R-COL-24) : dans la bibliothèque, la liste des collections prend une colonne à gauche des photos. Sur un ordinateur, toutes les pages ont la même largeur que la barre du haut : le titre de chaque page commence sous « FamilyFrame », et son bouton principal, quand elle en a un, s'aligne à droite sous le rond de profil. Les formulaires et les listes (envois, amis, préférences, invitations) gardent une colonne plus étroite, alignée à gauche sous le titre, pour rester faciles à lire ; sur un ordinateur, les photos de la bibliothèque prennent toute la largeur qui reste, à droite de la liste des collections.
 13. R-APP-83 · Les petits boutons d'action faits d'un seul symbole (« … » d'une photo, d'une ligne de la liste ou d'une collection, corbeille de l'historique des envois, « + » des collections) sont tous des ronds de même taille, avec une souris comme sous le doigt : le doigt dispose d'une zone de toucher un peu plus large que le rond, sans que le rond grandisse. Sur la page, le rond est discret et se colore au survol ou quand son menu est ouvert ; posé sur une photo, il reste un rond sombre, lisible sur n'importe quelle image. Les boutons de la photo ouverte en grand et du diaporama gardent leur propre allure, assortie à leurs voisins.
+14. R-APP-85 · Remplace en partie R-APP-01, R-APP-67, R-APP-82 et R-COL-24 : sur un ordinateur, la barre du haut laisse place à une barre latérale à gauche, qui reste en place pendant le défilement. On y trouve, de haut en bas : « FamilyFrame », les pages (« Ma bibliothèque », « Envoyer », « Cadre », « Amis » et, pour l'administrateur, « Invitations »), puis sous le petit titre « Collections » chaque collection avec son « + » pour en créer une, et tout en bas le rond de profil avec le nom et l'adresse e-mail, qui ouvre le menu du compte. Ce que les autres règles appellent « la barre du haut » désigne, sur un ordinateur, cette barre latérale. Sur un téléphone, rien ne change : barre du haut avec « FamilyFrame » et le rond de profil, barre d'onglets en bas.
+15. R-APP-86 · Dans la barre latérale, « Ma bibliothèque » tient lieu de « Toutes les photos ». La collection affichée par la bibliothèque y est mise en évidence ; sur une autre page, aucune ne l'est.
+16. R-APP-87 · Sur un ordinateur, la bibliothèque prend toute la largeur à droite de la barre latérale. Les pages faites d'un formulaire ou d'une liste (« Envoyer », « Amis », « Invitations », préférences) sont plus étroites et centrées ; leur bouton principal se place sur la ligne du titre, la description en dessous.
 
 **Messages affichés**
 

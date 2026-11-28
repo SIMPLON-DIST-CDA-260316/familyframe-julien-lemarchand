@@ -125,7 +125,7 @@ function BarDialogs({ collection, dialog, onClose, ...props }: BarDialogsProps):
 
 // Replace: back must not return to a collection that no longer exists. The dialog closed at the
 // click, before the server agreed, and gave focus back to the menu button that leaves with the
-// collection now: « Toutes les photos » or the phone's title button stays on the page.
+// collection now: « Ajouter » or the phone's title button stays on the page.
 function useLeaveDeletedCollection(fallbackRefs: RefObject<HTMLElement | null>[]): () => void {
   const navigate = useNavigate()
   return () => {

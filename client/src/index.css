@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/instrument-sans";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -12,11 +14,9 @@
   --tab-bar-height: 4rem;
   /* The account bar's row, under the notch: what sticks below it starts there. */
   --account-bar-height: 3.75rem;
-  /* Where the bar ends: the notch above its row, the row, its 1px bottom border. */
-  --account-bar-bottom: calc(env(safe-area-inset-top) + var(--account-bar-height) + 1px);
   /* Toasts rise above the tab bar and the home bar while the bar shows (below md). */
   --toast-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + 16px);
-  --radius: 0.625rem;
+  --radius: 0.25rem;
   /* .dark is app-wide (theme.ts): the frame's warm wall, mat and print get their own tokens instead, the same in every palette. */
   --frame-background: oklch(0.14 0.008 60);
   /* Warm off-whites: a cardboard mat, and the glossier white of a print. */
@@ -42,8 +42,9 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: "Geist Variable", sans-serif;
+  /* A warm serif for titles, like a caption written on an album page; a plain sans for the rest. */
+  --font-heading: "Fraunces Variable", serif;
+  --font-sans: "Instrument Sans Variable", sans-serif;
   --color-frame-background: var(--frame-background);
   --color-frame-accent: var(--frame-accent);
   --color-frame-accent-foreground: var(--frame-accent-foreground);
@@ -91,10 +92,10 @@
 }
 
 @theme {
-  /* Page widths, as max-w-page and max-w-reading. The account bar and every page share the first,
-     so a title always starts under the logo; forms and lists keep to the second. */
-  --container-page: 64rem;
-  --container-reading: 42rem;
+  /* Page widths, as max-w-page and max-w-reading: the photos take the first, forms and lists the
+     second, narrow enough for their rows to stay easy to scan. */
+  --container-page: 80rem;
+  --container-reading: 46rem;
 
   /* As long as the longest slideshow interval, so the drift never stops on screen. */
   --animate-ken-burns: ken-burns 20s ease-out forwards;
@@ -146,8 +147,8 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.46 0.09 255);
-  --primary-foreground: var(--background);
+  --primary: oklch(0.8 0.12 78);
+  --primary-foreground: oklch(0.24 0.03 60);
   --secondary: oklch(0.945 0.007 75);
   --secondary-foreground: oklch(0.26 0.014 255);
   --muted: var(--secondary);
@@ -158,7 +159,8 @@
   --destructive-foreground: var(--background);
   --border: oklch(0.9 0.007 75);
   --input: var(--border);
-  --ring: var(--primary);
+  /* The gold itself is too pale on the light page for a focus ring to be seen. */
+  --ring: oklch(0.58 0.12 70);
   --frame-accent: oklch(0.82 0.1 78);
   --frame-accent-foreground: oklch(0.24 0.03 60);
 }
@@ -170,8 +172,8 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.76 0.085 252);
-  --primary-foreground: oklch(0.19 0.03 255);
+  --primary: oklch(0.8 0.1 78);
+  --primary-foreground: oklch(0.22 0.03 60);
   --secondary: oklch(0.27 0.011 255);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
@@ -250,5 +252,9 @@
   }
   html {
     @apply font-sans;
+  }
+  h1,
+  h2 {
+    @apply font-heading;
   }
 }

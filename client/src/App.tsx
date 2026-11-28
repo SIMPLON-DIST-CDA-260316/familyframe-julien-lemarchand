@@ -5,6 +5,7 @@ import { RequireAdmin } from './auth/RequireAdmin.tsx'
 import { RequireAuth } from './auth/RequireAuth.tsx'
 import { CollectionsProvider } from './collections/CollectionsProvider.tsx'
 import { AccountBar } from './components/auth/AccountBar.tsx'
+import { AppSidebar } from './components/nav/AppSidebar.tsx'
 import { MobileTabBar } from './components/nav/MobileTabBar.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
 import AdminInvitationsPage from './pages/AdminInvitationsPage.tsx'
@@ -33,16 +34,19 @@ function LoggedInLayout(): JSX.Element {
   )
 }
 
-// The frame is full screen: only the other pages get the account bar. A phone held sideways puts
-// its notch on a side: the pages stay clear of it.
+// The frame is full screen: only the other pages get the sidebar (computer) or the account bar
+// (phone). A phone held sideways puts its notch on a side: the pages stay clear of it.
 function AccountBarLayout(): JSX.Element {
   return (
-    <>
-      <AccountBar />
-      <div className="pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
-        <Outlet />
+    <div className="md:flex">
+      <AppSidebar />
+      <div className="min-w-0 flex-1">
+        <AccountBar />
+        <div className="pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]">
+          <Outlet />
+        </div>
       </div>
-    </>
+    </div>
   )
 }
 

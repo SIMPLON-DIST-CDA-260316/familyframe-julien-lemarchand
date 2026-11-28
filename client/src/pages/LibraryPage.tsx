@@ -6,7 +6,6 @@ import { collectionSummary } from '@/components/collections/collectionSummary.ts
 import { PageMain } from '@/components/layout/PageMain.tsx'
 import { AddPhotoPanel } from '@/components/library/AddPhotoPanel.tsx'
 import { CollectionsSheetButton } from '@/components/library/CollectionsSheetButton.tsx'
-import { CollectionsSidebar } from '@/components/library/CollectionsSidebar.tsx'
 import { LibraryHeader, LibraryTitle } from '@/components/library/LibraryHeader.tsx'
 import {
   EmptyCollection,
@@ -93,14 +92,9 @@ function LibraryBody(props: LibraryBodyProps): JSX.Element {
   )
 }
 
-type TitleRefs = {
-  // « Toutes les photos » in the sidebar, the title button on a phone: once the shown collection
-  // is deleted, the shown one takes focus.
-  allPhotosRef: RefObject<HTMLAnchorElement | null>
+type PageTitleProps = Pick<LibraryContentProps, 'selected' | 'library'> & {
   sheetButtonRef: RefObject<HTMLButtonElement | null>
 }
-
-type PageTitleProps = Pick<LibraryContentProps, 'selected' | 'library'> & TitleRefs
 
 type TitleTexts = { name: string; subtitle: string | null }
 
@@ -120,14 +114,8 @@ function titleTexts({
   return { name: 'Toutes les photos', subtitle: count }
 }
 
-function PageTitle({
-  selected,
-  library,
-  allPhotosRef,
-  sheetButtonRef,
-}: PageTitleProps): JSX.Element {
+function PageTitle({ selected, library, sheetButtonRef }: PageTitleProps): JSX.Element {
   const { name, subtitle } = titleTexts({ selected, library })
-  const fallbackRefs = [allPhotosRef, sheetButtonRef]
   return (
     <LibraryTitle
       name={name}
@@ -139,39 +127,38 @@ function PageTitle({
           buttonRef={sheetButtonRef}
         />
       }
-      actions={
-        selected.status === 'found' && (
-          <CollectionActions collection={selected.collection} fallbackRefs={fallbackRefs} />
-        )
-      }
     />
   )
 }
 
-// Two columns from md: the collections on the left, what they show on the right, its actions
-// right above the photos.
+// The collections are in the app's sidebar (computer) or behind the title (phone): the page holds
+// what they show, its actions right above the photos.
 function LibraryContent(props: LibraryContentProps): JSX.Element {
   const [layout, setLayout] = useLibraryLayout()
   const { selected, library, onAdd, addButtonRef } = props
-  const allPhotosRef = useRef<HTMLAnchorElement>(null)
   const sheetButtonRef = useRef<HTMLButtonElement>(null)
-  const refs = { allPhotosRef, sheetButtonRef }
+  // « Ajouter » on a computer, the title button on a phone: once the shown collection is
+  // deleted, the one on screen takes focus.
+  const menu = selected.status === 'found' && (
+    <CollectionActions
+      collection={selected.collection}
+      fallbackRefs={[addButtonRef, sheetButtonRef]}
+    />
+  )
   return (
-    <div className="flex gap-8">
-      <CollectionsSidebar selectedId={selectedCollectionId(selected)} allPhotosRef={allPhotosRef} />
-      <div className="flex min-w-0 flex-1 flex-col gap-4 sm:gap-6">
-        {/* First: news from the family comes before anything else, and the actions row stays right
+    <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
+      {/* First: news from the family comes before anything else, and the actions row stays right
             above the photos it acts on. */}
-        <LibraryMail />
-        <LibraryHeader
-          title={<PageTitle selected={selected} library={library} {...refs} />}
-          layout={layout}
-          onLayoutChange={setLayout}
-          onAdd={onAdd}
-          addButtonRef={addButtonRef}
-        />
-        <LibraryBody {...props} layout={layout} />
-      </div>
+      <LibraryMail />
+      <LibraryHeader
+        title={<PageTitle selected={selected} library={library} sheetButtonRef={sheetButtonRef} />}
+        layout={layout}
+        onLayoutChange={setLayout}
+        onAdd={onAdd}
+        addButtonRef={addButtonRef}
+        menu={menu}
+      />
+      <LibraryBody {...props} layout={layout} />
     </div>
   )
 }

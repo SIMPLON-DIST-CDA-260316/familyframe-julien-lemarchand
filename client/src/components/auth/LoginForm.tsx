@@ -37,6 +37,7 @@ export function LoginForm({ onLogin }: LoginFormProps): JSX.Element {
           id="email"
           type="email"
           autoComplete="username"
+          placeholder="vous@exemple.fr"
           {...EMAIL_KEYBOARD_PROPS}
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -62,7 +63,7 @@ export function LoginForm({ onLogin }: LoginFormProps): JSX.Element {
         </Alert>
       )}
 
-      <Button type="submit" size="lg" disabled={isSending}>
+      <Button type="submit" size="lg" disabled={isSending} className="h-10">
         {isSending ? 'Connexion…' : 'Se connecter'}
       </Button>
     </form>

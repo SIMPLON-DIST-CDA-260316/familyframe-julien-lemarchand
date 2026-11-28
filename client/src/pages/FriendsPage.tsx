@@ -8,7 +8,7 @@ import { type FriendsView, FriendsViewToggle } from '@/components/friends/Friend
 import { NoFriendsYet } from '@/components/friends/NoFriendsYet.tsx'
 import { NoPendingRequests } from '@/components/friends/NoPendingRequests.tsx'
 import { RemoveFriendDialog } from '@/components/friends/RemoveFriendDialog.tsx'
-import { PageMain, ReadingColumn } from '@/components/layout/PageMain.tsx'
+import { PageMain } from '@/components/layout/PageMain.tsx'
 import { PageFab } from '@/components/nav/PageFab.tsx'
 import { Alert, AlertDescription } from '@/components/ui/alert.tsx'
 import { Button } from '@/components/ui/button.tsx'
@@ -28,17 +28,18 @@ type PageHeaderProps = {
 // A phone floats « Ajouter un ami » instead, where the thumb rests, like the library's « + ».
 function PageHeader({ onAddFriend, addButtonRef }: PageHeaderProps): JSX.Element {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex flex-col gap-1">
+    // The button on the title's line: a long description never pushes it below.
+    <header className="flex flex-col gap-1">
+      <div className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-semibold tracking-tight">Amis</h1>
-        <p className="text-sm text-muted-foreground">
-          Les proches à qui vous pouvez envoyer des photos.
-        </p>
+        <Button ref={addButtonRef} className="hidden md:inline-flex" onClick={onAddFriend}>
+          <UserPlusIcon aria-hidden data-icon="inline-start" />
+          {ADD_FRIEND_LABEL}
+        </Button>
       </div>
-      <Button ref={addButtonRef} className="hidden md:inline-flex" onClick={onAddFriend}>
-        <UserPlusIcon aria-hidden data-icon="inline-start" />
-        {ADD_FRIEND_LABEL}
-      </Button>
+      <p className="text-sm text-muted-foreground">
+        Les proches à qui vous pouvez envoyer des photos.
+      </p>
     </header>
   )
 }
@@ -200,23 +201,21 @@ export default function FriendsPage(): JSX.Element {
   const headerButtonRef = useRef<HTMLButtonElement>(null)
 
   return (
-    <PageMain>
+    <PageMain width="reading">
       <PageHeader onAddFriend={openDialog} addButtonRef={headerButtonRef} />
-      <ReadingColumn>
-        <Notices error={error || page.actions.error} notice={page.notice} />
-        {/* Only for the list's own load: a failed action keeps its message and the list. */}
-        {error && <RetryButton onRetry={reload} />}
-        {isLoading && <FriendsSkeleton />}
-        {!isLoading && !error && (
-          <FriendshipViews
-            friendships={friendships}
-            actions={page.actions}
-            view={page.view}
-            onViewChange={page.setView}
-            onAddFriend={openDialog}
-          />
-        )}
-      </ReadingColumn>
+      <Notices error={error || page.actions.error} notice={page.notice} />
+      {/* Only for the list's own load: a failed action keeps its message and the list. */}
+      {error && <RetryButton onRetry={reload} />}
+      {isLoading && <FriendsSkeleton />}
+      {!isLoading && !error && (
+        <FriendshipViews
+          friendships={friendships}
+          actions={page.actions}
+          view={page.view}
+          onViewChange={page.setView}
+          onAddFriend={openDialog}
+        />
+      )}
       <AddFriend page={page} onOpen={openDialog} headerButtonRef={headerButtonRef} />
     </PageMain>
   )

@@ -30,7 +30,10 @@ export function MailAnnouncementCard({
           {sendersLabel([...photos].reverse())}
         </p>
       </div>
-      <Button onClick={onDiscover}>Découvrir</Button>
+      {/* Outlined: the gold stays for the library's own « Ajouter ». */}
+      <Button variant="outline" onClick={onDiscover}>
+        Découvrir
+      </Button>
     </section>
   )
 }
