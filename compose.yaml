@@ -5,16 +5,15 @@ services:
     command: --replSet rs0
     healthcheck:
       # test: ["CMD", "mongosh", "--eval", "db.adminCommand({ ping: 1 })"]
-      test:
-        [
+      test: [
           "CMD",
           "mongosh",
           "--quiet",
           "--eval",
-          "try { rs.status() } catch (e) { rs.initiate() }",  # crée le replica set s'il n'existe pas encore
+          "try { rs.status() } catch (e) { rs.initiate() }", # crée le replica set s'il n'existe pas encore
           "--eval",
           "quit(db.hello().isWritablePrimary ? 0 : 1)", # 0 = prêt à écrire (healthy), 1 = pas encore
-        ] 
+        ]
       interval: 10s
       timeout: 5s
       start_period: 30s
