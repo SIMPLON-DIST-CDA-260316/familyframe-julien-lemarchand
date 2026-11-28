@@ -19,7 +19,7 @@ import NotFoundPage from './pages/NotFoundPage.tsx'
 import SendPage from './pages/SendPage.tsx'
 import SettingsPage from './pages/SettingsPage.tsx'
 import { UploadsProvider } from './upload/UploadsProvider.tsx'
-import { FRAME_LAUNCH_PATH, FRAME_PLAY_PATH } from './viewerHistory.ts'
+import { FRAME_LAUNCH_PATH, FRAME_PLAY_PATH, LIBRARY_PATH } from './viewerHistory.ts'
 
 // One layout route guards every logged-in page, instead of wrapping each one. The collections
 // load once for all of them: the library, the menus and the frame show the same list. The upload
@@ -74,8 +74,8 @@ function AppRoutes(): JSX.Element {
         <Route path={FRAME_PLAY_PATH} element={<FramePage />} />
         <Route element={<AccountBarLayout />}>
           <Route element={<TabBarLayout />}>
-            <Route path="/" element={<LibraryPage />} />
             <Route path={FRAME_LAUNCH_PATH} element={<FrameLaunchPage />} />
+            <Route path={LIBRARY_PATH} element={<LibraryPage />} />
             <Route path="/send" element={<SendPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/settings" element={<SettingsPage />} />

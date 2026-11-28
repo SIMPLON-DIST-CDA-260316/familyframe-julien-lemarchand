@@ -7,14 +7,14 @@ import {
   UsersIcon,
 } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext.ts'
-import { FRAME_LAUNCH_PATH } from '@/viewerHistory.ts'
+import { FRAME_LAUNCH_PATH, LIBRARY_PATH } from '@/viewerHistory.ts'
 
 export type NavItem = { to: string; label: string; icon: LucideIcon }
 
 const MEMBER_ITEMS: NavItem[] = [
-  { to: '/', label: 'Ma bibliothèque', icon: ImagesIcon },
-  { to: '/send', label: 'Envoyer', icon: SendIcon },
   { to: FRAME_LAUNCH_PATH, label: 'Cadre', icon: MonitorIcon },
+  { to: LIBRARY_PATH, label: 'Ma bibliothèque', icon: ImagesIcon },
+  { to: '/send', label: 'Envoyer', icon: SendIcon },
   { to: '/friends', label: 'Amis', icon: UsersIcon },
 ]
 const ADMIN_ITEM: NavItem = { to: '/admin/invitations', label: 'Invitations', icon: UserPlusIcon }

@@ -117,7 +117,7 @@ Le menu à trois traits a laissé sa place à la barre d'onglets (R-APP-60) et a
 
 **Ce que l'on peut faire**
 
-- Revenir à sa bibliothèque depuis une adresse qui n'existe pas, avec « Retour à ma bibliothèque ».
+- Revenir à l'accueil depuis une adresse qui n'existe pas, avec « Retour à l'accueil ».
 
 **Règles**
 
@@ -126,9 +126,9 @@ Le menu à trois traits a laissé sa place à la barre d'onglets (R-APP-60) et a
 
 **Messages affichés**
 
-| Situation        | Message                                                                                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Adresse inconnue | « ERREUR 404 » — « Cette page n'existe pas » — « L'adresse est peut-être mal tapée, ou la page a changé de place. » et le bouton « Retour à ma bibliothèque » |
+| Situation        | Message                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Adresse inconnue | « ERREUR 404 » — « Cette page n'existe pas » — « L'adresse est peut-être mal tapée, ou la page a changé de place. » et le bouton « Retour à l'accueil » |
 
 **Ce qui n'est pas possible**
 
@@ -255,12 +255,13 @@ Aucun message : les mots « Installer » ou « Ajouter à l'écran d'accueil » 
 15. R-APP-86 · Dans la barre latérale, « Ma bibliothèque » tient lieu de « Toutes les photos ». La collection affichée par la bibliothèque y est mise en évidence ; sur une autre page, aucune ne l'est.
 16. R-APP-87 · Sur un ordinateur, la bibliothèque prend toute la largeur à droite de la barre latérale. Les pages faites d'un formulaire ou d'une liste (« Envoyer », « Amis », « Invitations », préférences) sont plus étroites et centrées ; leur bouton principal se place sur la ligne du titre, la description en dessous.
 17. R-APP-88 · Remplace R-APP-64 : « Cadre », dans la barre latérale comme dans la barre d'onglets, ouvre la page de lancement du cadre (R-CAD-99) ; le plein écran vient quand on y choisit des photos.
+18. R-APP-89 · Remplace en partie R-APP-67, R-APP-85, R-CNX-05, R-CNX-06 et R-INV-39 : la page « Cadre » est la page d'accueil. On y arrive après la connexion ou la création de son compte (sauf si une autre page avait été demandée), et « FamilyFrame » y ramène. « Cadre » vient en premier dans la barre latérale et dans la barre d'onglets : « Cadre », « Bibliothèque », « Envoyer », « Amis ». La page introuvable propose « Retour à l'accueil ».
 
 **Messages affichés**
 
 | Situation                         | Message                                            |
 | --------------------------------- | -------------------------------------------------- |
-| Onglets                           | « Bibliothèque », « Envoyer », « Cadre », « Amis » |
+| Onglets                           | « Cadre », « Bibliothèque », « Envoyer », « Amis » |
 | Nom de la barre (lecture d'écran) | « Navigation principale »                          |
 
 **Ce qui n'est pas possible**

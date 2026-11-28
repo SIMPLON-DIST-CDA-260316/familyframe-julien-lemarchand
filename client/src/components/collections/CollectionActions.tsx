@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu.tsx'
 import { useLaunchFrame } from '@/hooks/useLaunchFrame.ts'
 import { shownButton } from '@/lib/shownButton.ts'
-import { LIBRARY_BELOW_STATE } from '@/viewerHistory.ts'
+import { LIBRARY_BELOW_STATE, libraryPath } from '@/viewerHistory.ts'
 
 type BarDialog = 'rename' | 'delete' | null
 
@@ -105,7 +105,7 @@ function BarDialogs({ collection, dialog, onClose, ...props }: BarDialogsProps):
 function useLeaveDeletedCollection(fallbackRefs: RefObject<HTMLElement | null>[]): () => void {
   const navigate = useNavigate()
   return () => {
-    navigate('/', { replace: true })
+    navigate(libraryPath(null), { replace: true })
     shownButton(fallbackRefs)?.focus()
   }
 }

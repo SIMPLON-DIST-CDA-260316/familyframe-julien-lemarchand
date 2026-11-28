@@ -1,11 +1,11 @@
 import { ImagesIcon, type LucideIcon, MonitorIcon, SendIcon, UsersIcon } from 'lucide-react'
 import type { JSX } from 'react'
 import { NavLink } from 'react-router'
-import { FRAME_LAUNCH_PATH } from '@/viewerHistory.ts'
+import { FRAME_LAUNCH_PATH, LIBRARY_PATH } from '@/viewerHistory.ts'
 
 type Tab = { to: string; label: string; icon: LucideIcon }
 
-const LIBRARY_TAB: Tab = { to: '/', label: 'Bibliothèque', icon: ImagesIcon }
+const LIBRARY_TAB: Tab = { to: LIBRARY_PATH, label: 'Bibliothèque', icon: ImagesIcon }
 const SEND_TAB: Tab = { to: '/send', label: 'Envoyer', icon: SendIcon }
 const FRAME_TAB: Tab = { to: FRAME_LAUNCH_PATH, label: 'Cadre', icon: MonitorIcon }
 const FRIENDS_TAB: Tab = { to: '/friends', label: 'Amis', icon: UsersIcon }
@@ -38,13 +38,13 @@ export function MobileTabBar(): JSX.Element {
     >
       <ul className="grid grid-cols-4">
         <li>
+          <TabLink {...FRAME_TAB} />
+        </li>
+        <li>
           <TabLink {...LIBRARY_TAB} />
         </li>
         <li>
           <TabLink {...SEND_TAB} />
-        </li>
-        <li>
-          <TabLink {...FRAME_TAB} />
         </li>
         <li>
           <TabLink {...FRIENDS_TAB} />

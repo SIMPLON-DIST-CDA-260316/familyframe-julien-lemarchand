@@ -4,13 +4,13 @@ import { UserMenu } from '@/components/auth/UserMenu.tsx'
 import { CollectionSection } from '@/components/collections/CollectionList.tsx'
 import { NewCollectionDialog } from '@/components/collections/NewCollectionDialog.tsx'
 import { DesktopNav } from '@/components/nav/DesktopNav.tsx'
-import { COLLECTION_PARAM } from '@/viewerHistory.ts'
+import { COLLECTION_PARAM, LIBRARY_PATH } from '@/viewerHistory.ts'
 
 // The collection the library shows; on another page, none is highlighted.
 function useShownCollectionId(): string | null {
   const { pathname } = useLocation()
   const [searchParams] = useSearchParams()
-  return pathname === '/' ? searchParams.get(COLLECTION_PARAM) : null
+  return pathname === LIBRARY_PATH ? searchParams.get(COLLECTION_PARAM) : null
 }
 
 function SidebarCollections(): JSX.Element {
