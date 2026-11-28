@@ -63,7 +63,9 @@ export function FriendPicker({
 }: FriendPickerProps): JSX.Element {
   if (friends.length === 0) {
     return (
-      <p className="text-sm text-muted-foreground">Aucun ami ne correspond à « {query.trim()} ».</p>
+      <p className="text-sm text-muted-foreground">
+        Aucun proche ne correspond à « {query.trim()} ».
+      </p>
     )
   }
   return (

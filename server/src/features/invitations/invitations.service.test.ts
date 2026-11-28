@@ -42,6 +42,7 @@ function makeDeps() {
       findByTokenHash: vi.fn<InvitationsRepository['findByTokenHash']>(),
       createUser: vi.fn<InvitationsRepository['createUser']>(),
       markUsed: vi.fn<InvitationsRepository['markUsed']>(),
+      linkToInviter: vi.fn<InvitationsRepository['linkToInviter']>(),
     },
     generateToken: vi.fn<InvitationsServiceDeps['generateToken']>().mockReturnValue(TOKEN),
     hashToken: vi.fn<InvitationsServiceDeps['hashToken']>().mockReturnValue(TOKEN_HASH),

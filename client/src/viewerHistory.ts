@@ -1,7 +1,13 @@
-// The search parameter that names the open photo: /?photo=<id> on the library, /frame?photo=<id>.
+// The home page launches the frame and leads to the other pages. The slideshow keeps /frame: the
+// address a wall frame opens at start-up.
+export const HOME_PATH = '/'
+export const FRAME_PLAY_PATH = '/frame'
+export const LIBRARY_PATH = '/library'
+
+// The search parameter that names the open photo: /library?photo=<id>, /frame?photo=<id>.
 export const PHOTO_PARAM = 'photo'
 
-// The search parameter that narrows the library to one collection: /?collection=<id>.
+// The search parameter that narrows the library to one collection: /library?collection=<id>.
 export const COLLECTION_PARAM = 'collection'
 
 // The search parameter that plays a radio on the frame: /frame?radio=<id of its first photo>.
@@ -10,7 +16,10 @@ export const RADIO_PARAM = 'radio'
 // Set on an entry pushed over the library: closing goes back to that entry instead of adding one.
 export const LIBRARY_BELOW_STATE = { isLibraryBelow: true }
 
-export type PhotoPage = '/' | '/frame'
+// Set on an entry pushed over the home page: leaving it goes back there.
+export const HOME_BELOW_STATE = { isHomeBelow: true }
+
+export type PhotoPage = typeof LIBRARY_PATH | typeof FRAME_PLAY_PATH
 
 export function isLibraryBelow(state: unknown): boolean {
   return (
@@ -21,14 +30,23 @@ export function isLibraryBelow(state: unknown): boolean {
   )
 }
 
+export function isHomeBelow(state: unknown): boolean {
+  return (
+    typeof state === 'object' &&
+    state !== null &&
+    'isHomeBelow' in state &&
+    state.isHomeBelow === true
+  )
+}
+
 export function photoPath(page: PhotoPage, photoId: string): string {
   return `${page}?${new URLSearchParams({ [PHOTO_PARAM]: photoId })}`
 }
 
 // The library, whole or narrowed to one collection.
 export function libraryPath(collectionId: string | null): string {
-  if (collectionId === null) return '/'
-  return `/?${new URLSearchParams({ [COLLECTION_PARAM]: collectionId })}`
+  if (collectionId === null) return LIBRARY_PATH
+  return `${LIBRARY_PATH}?${new URLSearchParams({ [COLLECTION_PARAM]: collectionId })}`
 }
 
 // A copy with the open photo changed: the other parameters, such as the collection, stay.
@@ -40,5 +58,5 @@ export function withPhotoParam(params: URLSearchParams, photoId: string | null):
 }
 
 export function radioPath(photoId: string): string {
-  return `/frame?${new URLSearchParams({ [RADIO_PARAM]: photoId })}`
+  return `${FRAME_PLAY_PATH}?${new URLSearchParams({ [RADIO_PARAM]: photoId })}`
 }

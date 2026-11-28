@@ -19,7 +19,7 @@ export default function NotFoundPage(): JSX.Element {
       <Button asChild size="lg">
         <Link to="/">
           <HouseIcon aria-hidden data-icon="inline-start" />
-          Retour à ma bibliothèque
+          Retour à l'accueil
         </Link>
       </Button>
     </main>

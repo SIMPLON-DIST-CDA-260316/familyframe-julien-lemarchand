@@ -12,7 +12,7 @@ export function DisplayNameCard({ displayName }: { displayName: string }): JSX.E
   return (
     <SettingsCard
       title="Nom affiché"
-      description="Vos amis le voient sur les photos que vous leur envoyez."
+      description="Vos proches le voient sur les photos que vous leur envoyez."
       save={save}
       onSubmit={async () => {
         await save.run(() => patchDisplayName(name))

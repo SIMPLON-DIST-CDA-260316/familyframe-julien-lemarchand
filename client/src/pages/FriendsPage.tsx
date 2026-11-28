@@ -5,6 +5,7 @@ import { AddFriendDialog } from '@/components/friends/AddFriendDialog.tsx'
 import { FriendshipSection } from '@/components/friends/FriendshipSection.tsx'
 import { FriendsSkeleton } from '@/components/friends/FriendsSkeleton.tsx'
 import { type FriendsView, FriendsViewToggle } from '@/components/friends/FriendsViewToggle.tsx'
+import { AdminInvitations } from '@/components/friends/InvitationsSection.tsx'
 import { NoFriendsYet } from '@/components/friends/NoFriendsYet.tsx'
 import { NoPendingRequests } from '@/components/friends/NoPendingRequests.tsx'
 import { RemoveFriendDialog } from '@/components/friends/RemoveFriendDialog.tsx'
@@ -18,20 +19,20 @@ import { useFriendships } from '@/hooks/useFriendships.ts'
 import { type FriendsPageState, useFriendsPage } from '@/hooks/useFriendsPage.ts'
 import { shownButton } from '@/lib/shownButton.ts'
 
-const ADD_FRIEND_LABEL = 'Ajouter un ami'
+const ADD_FRIEND_LABEL = 'Ajouter un proche'
 
 type PageHeaderProps = {
   onAddFriend: () => void
   addButtonRef: RefObject<HTMLButtonElement | null>
 }
 
-// A phone floats « Ajouter un ami » instead, where the thumb rests, like the library's « + ».
+// A phone floats « Ajouter un proche » instead, where the thumb rests, like the library's « + ».
 function PageHeader({ onAddFriend, addButtonRef }: PageHeaderProps): JSX.Element {
   return (
     // The button on the title's line: a long description never pushes it below.
     <header className="flex flex-col gap-1">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Amis</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Famille</h1>
         <Button ref={addButtonRef} className="hidden md:inline-flex" onClick={onAddFriend}>
           <UserPlusIcon aria-hidden data-icon="inline-start" />
           {ADD_FRIEND_LABEL}
@@ -173,7 +174,7 @@ type AddFriendProps = {
 }
 
 // The dialog opens from the header, the empty list and, on a phone, this floating button. Focus
-// goes back to the shown « Ajouter un ami », not to Radix's opener: iOS Safari does not focus a
+// goes back to the shown « Ajouter un proche », not to Radix's opener: iOS Safari does not focus a
 // tapped button, and the empty list's button leaves with the first friend.
 function AddFriend({ page, onOpen, headerButtonRef }: AddFriendProps): JSX.Element {
   const fabRef = useRef<HTMLButtonElement>(null)
@@ -188,6 +189,7 @@ function AddFriend({ page, onOpen, headerButtonRef }: AddFriendProps): JSX.Eleme
         isOpen={page.isDialogOpen}
         onOpenChange={page.setIsDialogOpen}
         onDone={page.handleRequestDone}
+        onInvited={page.countInvitation}
         onCloseAutoFocus={returnFocus}
       />
     </>
@@ -216,6 +218,7 @@ export default function FriendsPage(): JSX.Element {
           onAddFriend={openDialog}
         />
       )}
+      <AdminInvitations invitedCount={page.invitedCount} />
       <AddFriend page={page} onOpen={openDialog} headerButtonRef={headerButtonRef} />
     </PageMain>
   )

@@ -18,7 +18,7 @@ Une collection est une liste de photos de sa bibliothèque, rangées sous un nom
 4. R-COL-04 · Une collection créée depuis la liste des collections (« + » ou « Nouvelle collection ») est vide et s'affiche aussitôt ; créée depuis le menu « … » d'une photo, elle contient aussitôt cette photo, sauf si la photo a été supprimée entre-temps : la collection reste alors vide, et un message dit pourquoi.
 5. R-COL-05 · Supprimer une collection demande une confirmation ; « Annuler » ferme la fenêtre sans rien changer. Ses photos restent dans la bibliothèque ; un cadre qui la lisait repasse à toute la bibliothèque (R-CAD-81). Supprimer la collection affichée ramène à « Toutes les photos ».
 6. R-COL-06 · Une collection créée, renommée ou supprimée l'est aussitôt sur tous les appareils connectés au compte, sans recharger la page.
-7. R-COL-07 · Les collections sont privées : personne d'autre ne les voit, pas même les amis.
+7. R-COL-07 · Les collections sont privées : personne d'autre ne les voit, pas même les proches.
 8. R-COL-14 · « Lire sur le cadre » ouvre le cadre en plein écran sur cette collection ; l'appareil retient ce choix (voir [cadre.md](cadre.md#choisir-les-photos-du-cadre), R-CAD-77). Si l'appareil ne peut rien retenir (navigateur qui bloque les données des sites), le cadre ne s'ouvre pas : un message invite à choisir la collection depuis le menu « … » du cadre.
 
 **Messages affichés**
@@ -40,7 +40,7 @@ Une collection est une liste de photos de sa bibliothèque, rangées sous un nom
 
 **Ce qui n'est pas possible**
 
-- Partager une collection avec un ami, ou voir celles d'un autre membre.
+- Partager une collection avec un proche, ou voir celles d'un autre membre.
 - Changer l'ordre des collections ou leur choisir une photo de couverture.
 - Ranger une collection dans une autre.
 

@@ -54,11 +54,11 @@ const ERROR_MESSAGES: Record<ApiErrorCode, string> = {
   INVITATION_NOT_FOUND: "Ce lien d'invitation n'est pas valide. Demandez-en un nouveau.",
   USER_NOT_FOUND:
     "Aucun compte n'utilise cette adresse e-mail. Demandez à l'administrateur d'inviter cette personne.",
-  FRIENDSHIP_NOT_FOUND: "Cette demande ou cette amitié n'existe plus.",
+  FRIENDSHIP_NOT_FOUND: "Cette demande ou ce lien n'existe plus.",
   COLLECTION_NOT_FOUND: "Cette collection n'existe plus.",
   PHOTO_DUPLICATE: "Cette photo est déjà dans votre bibliothèque, ou attend d'être découverte.",
   ACCOUNT_EXISTS: 'Un compte existe déjà pour cette adresse e-mail.',
-  ALREADY_FRIENDS: 'Vous êtes déjà amis.',
+  ALREADY_FRIENDS: 'Cette personne fait déjà partie de votre famille.',
   COLLECTION_EXISTS: 'Vous avez déjà une collection de ce nom.',
   FRIEND_REQUEST_EXISTS:
     'Vous avez déjà envoyé une demande à cette personne : elle attend sa réponse.',
@@ -79,9 +79,15 @@ function isApiErrorCode(value: unknown): value is ApiErrorCode {
   return typeof value === 'string' && Object.hasOwn(ERROR_MESSAGES, value)
 }
 
-export function errorMessage(body: unknown): string {
+// null for an answer that is not one of ours: a stopped API, a network failure.
+export function errorCode(body: unknown): ApiErrorCode | null {
   if (typeof body === 'object' && body !== null && 'error' in body && isApiErrorCode(body.error)) {
-    return ERROR_MESSAGES[body.error]
+    return body.error
   }
-  return GENERIC_MESSAGE
+  return null
+}
+
+export function errorMessage(body: unknown): string {
+  const code = errorCode(body)
+  return code === null ? GENERIC_MESSAGE : ERROR_MESSAGES[code]
 }

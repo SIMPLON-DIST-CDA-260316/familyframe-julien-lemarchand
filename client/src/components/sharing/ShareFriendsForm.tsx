@@ -34,9 +34,9 @@ type MessageAndSendButtonProps = {
 function NoFriends(): JSX.Element {
   return (
     <div className="flex flex-col items-start gap-3">
-      <p className="text-sm text-muted-foreground">Vous n'avez pas encore d'amis.</p>
+      <p className="text-sm text-muted-foreground">Vous n'avez pas encore de proches.</p>
       <Button asChild variant="outline" size="sm">
-        <Link to="/friends">Ajouter un ami</Link>
+        <Link to="/friends">Ajouter un proche</Link>
       </Button>
     </div>
   )
@@ -60,8 +60,8 @@ function FriendSearchField({ query, onQueryChange }: FriendSearchFieldProps): JS
       <Input
         type="search"
         className="pl-9"
-        placeholder="Rechercher un ami"
-        aria-label="Rechercher un ami"
+        placeholder="Rechercher un proche"
+        aria-label="Rechercher un proche"
         value={query}
         onChange={(event) => onQueryChange(event.target.value)}
       />

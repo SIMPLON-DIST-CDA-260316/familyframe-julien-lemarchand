@@ -1,4 +1,4 @@
-import { LogOutIcon, SettingsIcon, UserPlusIcon } from 'lucide-react'
+import { LogOutIcon, SettingsIcon } from 'lucide-react'
 import type { JSX } from 'react'
 import { Link } from 'react-router'
 import { useAuth } from '@/auth/AuthContext.ts'
@@ -23,18 +23,6 @@ const BAR_TRIGGER_CLASSES =
   'rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none pointer-coarse:grid pointer-coarse:size-11 pointer-coarse:place-items-center'
 const SIDEBAR_TRIGGER_CLASSES =
   'w-full rounded-md p-2 text-left outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-expanded:bg-muted'
-
-// On a computer the sidebar lists « Invitations »; a phone's tab bar has no room for it.
-function PhoneInvitationsItem(): JSX.Element {
-  return (
-    <DropdownMenuItem asChild className="md:hidden">
-      <Link to="/admin/invitations">
-        <UserPlusIcon aria-hidden />
-        Invitations
-      </Link>
-    </DropdownMenuItem>
-  )
-}
 
 export function UserMenu({ placement }: UserMenuProps): JSX.Element | null {
   const { user, logout } = useAuth()
@@ -68,7 +56,6 @@ export function UserMenu({ placement }: UserMenuProps): JSX.Element | null {
             Préférences
           </Link>
         </DropdownMenuItem>
-        {user.role === 'admin' && <PhoneInvitationsItem />}
         <ThemeToggle />
         <PaletteToggle />
         <DropdownMenuSeparator />

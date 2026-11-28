@@ -1,4 +1,5 @@
 import { type Invitation, Prisma, type PrismaClient, type User } from '@prisma/client'
+import { pairKeyOf } from '../friendships/friendships.repository.js'
 
 export type InvitationRecord = Invitation
 
@@ -23,11 +24,35 @@ export type InvitationsRepository = {
   // null when the email already has an account: the service decides the error.
   createUser: (member: NewMember) => Promise<UserRecord | null>
   markUsed: (id: string, usedAt: Date) => Promise<void>
+  // An accepted friendship straight away: the inviter vouched for the person by inviting them.
+  linkToInviter: (inviterId: string, memberId: string) => Promise<void>
 }
 
-// P2002: the unique index on User.email refused a second account for the same address.
+// P2002: a unique index refused the write (User.email or Friendship.pairKey).
 function isUniqueViolation(error: unknown): boolean {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002'
+}
+
+// A pair that already has a row is already linked: the sign-up goes on.
+async function linkToInviter(
+  prisma: PrismaClient,
+  inviterId: string,
+  memberId: string,
+): Promise<void> {
+  try {
+    await prisma.friendship.create({
+      data: {
+        requesterId: inviterId,
+        addresseeId: memberId,
+        pairKey: pairKeyOf(inviterId, memberId),
+        status: 'accepted',
+      },
+    })
+  } catch (error: unknown) {
+    if (!isUniqueViolation(error)) {
+      throw error
+    }
+  }
 }
 
 export function createInvitationsRepository(prisma: PrismaClient): InvitationsRepository {
@@ -57,5 +82,6 @@ export function createInvitationsRepository(prisma: PrismaClient): InvitationsRe
     markUsed: async (id, usedAt) => {
       await prisma.invitation.update({ where: { id }, data: { usedAt } })
     },
+    linkToInviter: (inviterId, memberId) => linkToInviter(prisma, inviterId, memberId),
   }
 }

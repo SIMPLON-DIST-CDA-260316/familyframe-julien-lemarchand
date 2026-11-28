@@ -14,7 +14,9 @@ export function EmailCard({ email }: { email: string }): JSX.Element {
           Adresse e-mail
           <Badge variant="secondary">Bientôt</Badge>
         </CardTitle>
-        <CardDescription>Elle sert à vous connecter et à vous ajouter en ami.</CardDescription>
+        <CardDescription>
+          Elle sert à vous connecter et à vous ajouter comme proche.
+        </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         <Label htmlFor="email">E-mail</Label>

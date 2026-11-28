@@ -1,6 +1,7 @@
 import { type NavigateOptions, useLocation, useNavigate, useSearchParams } from 'react-router'
 import { enterFullscreen } from '@/fullscreen.ts'
 import {
+  FRAME_PLAY_PATH,
   isLibraryBelow,
   LIBRARY_BELOW_STATE,
   PHOTO_PARAM,
@@ -24,7 +25,7 @@ function useStartFrame(): (photoId: string) => void {
   const navigate = useNavigate()
   return (photoId) => {
     enterFullscreen()
-    navigate(photoPath('/frame', photoId), { replace: true, state: location.state })
+    navigate(photoPath(FRAME_PLAY_PATH, photoId), { replace: true, state: location.state })
   }
 }
 

@@ -27,6 +27,7 @@ const NEW_USER: UserRecord = {
   avatarCloudinaryId: null,
   createdAt: NOW,
 }
+const INVITER_ID = '6b044f9d56a44767c7079b01'
 const ACCEPTANCE: InvitationAcceptance = { token: TOKEN, displayName: 'Mamie', password: PASSWORD }
 
 function invitationRecord(overrides: Partial<InvitationRecord> = {}): InvitationRecord {
@@ -34,7 +35,7 @@ function invitationRecord(overrides: Partial<InvitationRecord> = {}): Invitation
     id: INVITATION_ID,
     tokenHash: TOKEN_HASH,
     email: EMAIL,
-    invitedById: '6b044f9d56a44767c7079b01',
+    invitedById: INVITER_ID,
     expiresAt: new Date('2026-11-30T10:00:00Z'),
     usedAt: null,
     createdAt: new Date('2026-11-23T10:00:00Z'),
@@ -42,7 +43,7 @@ function invitationRecord(overrides: Partial<InvitationRecord> = {}): Invitation
   }
 }
 
-// Accepting reads only the last three repository functions: the others stay unused.
+// Accepting reads only the last four repository functions: the others stay unused.
 // By default a pending invitation and a free address; each test breaks one thing.
 function makeDeps() {
   return {
@@ -56,6 +57,7 @@ function makeDeps() {
         .mockResolvedValue(invitationRecord()),
       createUser: vi.fn<InvitationsRepository['createUser']>().mockResolvedValue(NEW_USER),
       markUsed: vi.fn<InvitationsRepository['markUsed']>().mockResolvedValue(undefined),
+      linkToInviter: vi.fn<InvitationsRepository['linkToInviter']>().mockResolvedValue(undefined),
     },
     generateToken: vi.fn<InvitationsServiceDeps['generateToken']>(),
     hashToken: vi.fn<InvitationsServiceDeps['hashToken']>().mockReturnValue(TOKEN_HASH),
@@ -210,6 +212,36 @@ describe('acceptInvitation: the account', () => {
   })
 })
 
+describe('acceptInvitation: the family of the inviter', () => {
+  it('links the new member to whoever invited them, before marking the invitation used', async () => {
+    const deps = makeDeps()
+
+    await accept(deps)
+
+    expect(deps.repository.linkToInviter).toHaveBeenCalledWith(INVITER_ID, NEW_USER.id)
+    const [linkOrder] = deps.repository.linkToInviter.mock.invocationCallOrder
+    const [markOrder] = deps.repository.markUsed.mock.invocationCallOrder
+    expect(linkOrder).toBeLessThan(markOrder)
+  })
+
+  it.each([
+    ['a dead link', { findByTokenHash: invitationRecord({ usedAt: NOW }) }, {}],
+    ['an invalid display name', {}, { displayName: '  ' }],
+    ['an address that got an account meanwhile', { createUser: null }, {}],
+  ])('links no one after %s', async (_label, failure, overrides) => {
+    const deps = makeDeps()
+    if ('findByTokenHash' in failure) {
+      deps.repository.findByTokenHash.mockResolvedValue(failure.findByTokenHash)
+    }
+    if ('createUser' in failure) {
+      deps.repository.createUser.mockResolvedValue(failure.createUser)
+    }
+
+    await expect(accept(deps, overrides)).rejects.toThrow()
+    expect(deps.repository.linkToInviter).not.toHaveBeenCalled()
+  })
+})
+
 describe('acceptInvitation: the logs', () => {
   // Every value the person typed or received: none may reach the logs.
   function expectNoPersonalData(deps: Deps): void {
@@ -231,6 +263,7 @@ describe('acceptInvitation: the logs', () => {
     expect(deps.logger.info).toHaveBeenCalledWith('invitation.accepted', {
       invitationId: INVITATION_ID,
       userId: NEW_USER.id,
+      inviterId: INVITER_ID,
     })
     expectNoPersonalData(deps)
   })

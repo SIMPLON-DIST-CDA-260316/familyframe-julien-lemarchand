@@ -3,6 +3,7 @@ import type { JSX } from 'react'
 import { Link } from 'react-router'
 import { RetryButton } from '@/components/feedback/RetryButton.tsx'
 import { Button } from '@/components/ui/button.tsx'
+import { libraryPath } from '@/viewerHistory.ts'
 
 const NOTICE_CLASSES = 'flex flex-col items-center gap-4 px-6 py-16 text-center'
 
@@ -55,7 +56,7 @@ export function UnavailableCollection({ message }: { message: string }): JSX.Ele
     <div className={NOTICE_CLASSES}>
       <p className="text-muted-foreground">{message}</p>
       <Button asChild variant="outline">
-        <Link to="/">Voir toutes les photos</Link>
+        <Link to={libraryPath(null)}>Voir toutes les photos</Link>
       </Button>
     </div>
   )

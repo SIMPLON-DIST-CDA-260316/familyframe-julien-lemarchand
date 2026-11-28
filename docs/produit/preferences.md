@@ -33,7 +33,7 @@ La page où chacun règle son compte : sa photo de profil, son nom affiché et s
 
 **Ce que l'on peut faire**
 
-- Modifier le nom que ses amis voient, dans l'encart « Nom affiché », puis « Enregistrer ». Le champ est prérempli avec le nom actuel.
+- Modifier le nom que ses proches voient, dans l'encart « Nom affiché », puis « Enregistrer ». Le champ est prérempli avec le nom actuel.
 
 **Règles**
 
@@ -43,10 +43,10 @@ La page où chacun règle son compte : sa photo de profil, son nom affiché et s
 
 **Messages affichés**
 
-| Situation         | Message                                                                        |
-| ----------------- | ------------------------------------------------------------------------------ |
-| Titre de l'encart | « Nom affiché » — « Vos amis le voient sur les photos que vous leur envoyez. » |
-| Champ             | « Nom »                                                                        |
+| Situation         | Message                                                                           |
+| ----------------- | --------------------------------------------------------------------------------- |
+| Titre de l'encart | « Nom affiché » — « Vos proches le voient sur les photos que vous leur envoyez. » |
+| Champ             | « Nom »                                                                           |
 
 **Ce qui n'est pas possible**
 
@@ -64,10 +64,10 @@ La page où chacun règle son compte : sa photo de profil, son nom affiché et s
 
 **Messages affichés**
 
-| Situation         | Message                                                                                     |
-| ----------------- | ------------------------------------------------------------------------------------------- |
-| Titre de l'encart | « Adresse e-mail » — « Bientôt » — « Elle sert à vous connecter et à vous ajouter en ami. » |
-| Champ             | « E-mail »                                                                                  |
+| Situation         | Message                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------- |
+| Titre de l'encart | « Adresse e-mail » — « Bientôt » — « Elle sert à vous connecter et à vous ajouter comme proche. » |
+| Champ             | « E-mail »                                                                                        |
 
 **Ce qui n'est pas possible**
 
@@ -81,13 +81,13 @@ La page où chacun règle son compte : sa photo de profil, son nom affiché et s
 
 **Règles**
 
-1. R-PRF-30 · Le rond de profil montre la photo de la personne quand elle en a une, et sa première lettre en majuscule sinon. Cela vaut pour la barre du haut, les menus, la page Amis et le panneau « Envoyer à des proches ».
+1. R-PRF-30 · Le rond de profil montre la photo de la personne quand elle en a une, et sa première lettre en majuscule sinon. Cela vaut pour la barre du haut, les menus, la page Famille et le panneau « Envoyer à des proches ».
 2. R-PRF-37 · Si l'image d'une photo de profil ne peut pas se charger, le rond montre la première lettre à la place.
 
 **Ce qui n'est pas possible**
 
 - Voir la photo de profil en plus grand : le rond n'est pas cliquable.
-- Voir la photo de profil d'une personne avec qui l'on n'a ni amitié ni demande d'ami en cours.
+- Voir la photo de profil d'une personne qui ne fait pas partie de sa famille et avec qui l'on n'a aucune demande en cours.
 
 ## Photo de profil
 
@@ -102,20 +102,20 @@ La page où chacun règle son compte : sa photo de profil, son nom affiché et s
 1. R-PRF-31 · Les formats acceptés et le poids maximal sont ceux des photos de la bibliothèque : JPEG, PNG ou WebP, 10 Mo au plus.
 2. R-PRF-32 · La photo est recadrée en carré, au centre, sans outil de recadrage. L'aperçu montre l'image choisie ; le recadrage se fait à l'enregistrement.
 3. R-PRF-33 · « Enregistrer » reste grisé tant qu'aucune image n'est choisie. « Annuler » n'apparaît que lorsqu'une image est choisie ; « Retirer » n'apparaît que lorsqu'une photo est enregistrée et qu'aucune image n'est choisie.
-4. R-PRF-34 · Après l'enregistrement ou le retrait, la barre du haut et les menus montrent aussitôt le changement ; chez ses amis, la page Amis et le panneau « Envoyer à des proches » le montrent à leur prochain chargement de la page (R-PRF-30, R-AMI-06).
+4. R-PRF-34 · Après l'enregistrement ou le retrait, la barre du haut et les menus montrent aussitôt le changement ; chez ses proches, la page Famille et le panneau « Envoyer à des proches » le montrent à leur prochain chargement de la page (R-PRF-30, R-AMI-06).
 5. R-PRF-35 · Remplacée : une nouvelle photo remplace l'ancienne (R-PRF-36) ; si l'image ne peut pas se charger, le rond montre l'initiale (R-PRF-37).
 6. R-PRF-36 · Une nouvelle photo remplace l'ancienne.
 
 **Messages affichés**
 
-| Situation          | Message                                                                                                     |
-| ------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Titre de l'encart  | « Photo de profil » — « Elle remplace votre initiale dans le menu et dans la liste d'amis de vos proches. » |
-| Champ              | « Changer la photo »                                                                                        |
-| Aide sous le champ | « JPEG, PNG ou WebP, 10 Mo au plus. Recadrée en carré, au centre. »                                         |
-| Image trop lourde  | « La photo est trop lourde (10 Mo maximum). »                                                               |
-| Format refusé      | « Format non pris en charge : JPEG, PNG ou WebP uniquement. »                                               |
-| Fichier illisible  | « Ce fichier n'est pas une image lisible. »                                                                 |
+| Situation          | Message                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------ |
+| Titre de l'encart  | « Photo de profil » — « Elle remplace votre initiale dans le menu et dans la famille de vos proches. » |
+| Champ              | « Changer la photo »                                                                                   |
+| Aide sous le champ | « JPEG, PNG ou WebP, 10 Mo au plus. Recadrée en carré, au centre. »                                    |
+| Image trop lourde  | « La photo est trop lourde (10 Mo maximum). »                                                          |
+| Format refusé      | « Format non pris en charge : JPEG, PNG ou WebP uniquement. »                                          |
+| Fichier illisible  | « Ce fichier n'est pas une image lisible. »                                                            |
 
 **Ce qui n'est pas possible**
 

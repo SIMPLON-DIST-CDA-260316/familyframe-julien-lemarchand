@@ -6,11 +6,11 @@ Le cadre est la page à laisser affichée en plein écran sur l'appareil posé c
 
 **Ce que l'on peut faire**
 
-- Se connecter sur l'appareil du cadre avec le compte dont on veut afficher les photos, puis ouvrir « Cadre ».
+- Se connecter sur l'appareil du cadre avec le compte dont on veut afficher les photos, puis ouvrir « Cadre » et choisir les photos à faire défiler (voir [Lancer le cadre](#lancer-le-cadre)).
 - Laisser l'appareil allumé : le cadre reste connecté et à jour sans intervention, et l'écran ne se met pas en veille tant que le cadre est affiché.
-- Ouvrir le cadre en plein écran d'un seul toucher, depuis la barre latérale d'un ordinateur (ou la barre d'onglets d'un téléphone), la bibliothèque ou une photo ouverte.
+- Ouvrir le cadre en plein écran d'un seul toucher, depuis la page « Cadre » (barre latérale d'un ordinateur, barre d'onglets d'un téléphone), le bouton lecture ▶ de la bibliothèque ou une photo ouverte.
 - Passer en plein écran avec le bouton « Plein écran » quand le cadre a été ouvert directement (au démarrage de l'appareil, par exemple).
-- Quitter le cadre (✕, Échap ou sortie du plein écran) pour revenir à la bibliothèque, sur la photo qui était affichée.
+- Quitter le cadre (✕, Échap ou sortie du plein écran) pour revenir à la page « Cadre » s'il a été lancé de là, sinon à la bibliothèque, sur la photo qui était affichée.
 
 **Règles**
 
@@ -78,7 +78,7 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 - Faire ces mêmes réglages depuis la page « Préférences », encart « Cadre de cet appareil » (voir [preferences.md](preferences.md#cadre-de-cet-appareil)).
 - Choisir les photos lues : toute la bibliothèque, la sélection du jour ou une collection (menu « … », « Photos ») ; l'appareil le retient (voir [Choisir les photos du cadre](#choisir-les-photos-du-cadre)).
 - Afficher ou masquer un bandeau de vignettes (« Vignettes ») et toucher une vignette pour aller à cette photo.
-- Lancer la radio de la photo affichée (voir [Radio](#radio)), l'envoyer à un ami, la ranger dans ses collections ou la supprimer (menu « … »).
+- Lancer la radio de la photo affichée (voir [Radio](#radio)), l'envoyer à un proche, la ranger dans ses collections ou la supprimer (menu « … »).
 - Quitter le mode cadre (bouton ✕, touche Échap ou sortie du plein écran) pour revenir à la bibliothèque, sur la photo affichée.
 
 **Règles**
@@ -121,10 +121,42 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 - Choisir une autre vitesse que 5, 10 ou 20 secondes.
 - Retrouver ses réglages sur un autre appareil ou dans un autre navigateur : chaque appareil garde les siens.
 
+## Lancer le cadre
+
+**Ce que l'on peut faire**
+
+- Depuis l'accueil (« Accueil » dans la barre latérale d'un ordinateur ou la barre d'onglets d'un téléphone), relancer le dernier choix avec « Lancer le cadre ».
+- Juste en dessous, choisir d'autres photos : « Toute la bibliothèque », « Sélection du jour » ou une collection, avec un aperçu de leurs photos et leur nombre ; « Voir tout » affiche les choix qui ne tiennent pas sur une ligne.
+- Toucher l'un de ces choix pour lancer le cadre en plein écran sur ces photos.
+- Voir, en bas de la page, comment le cadre de cet appareil défile (affichage, vitesse, lecture), et ouvrir « Réglages du cadre » pour les changer.
+
+**Règles**
+
+1. R-CAD-99 · Remplace en partie R-CAD-54 et R-CAD-58 : « Cadre » ouvre une page de lancement au lieu du diaporama. Le diaporama ne démarre que lorsqu'on y choisit des photos.
+2. R-CAD-100 · Choisir des photos sur la page de lancement retient ce choix sur l'appareil (R-CAD-77) et lance le cadre en plein écran. Le choix retenu porte la mention « Dernier choix ». Une collection vide ne peut pas être lancée.
+3. R-CAD-101 · Exception à R-CAD-59 : un cadre lancé depuis la page « Cadre » y ramène quand on le quitte, quelle que soit la façon. Sans photo à montrer, son bouton de sortie s'appelle « Retour au choix des photos ».
+4. R-CAD-102 · Le bouton lecture ▶ de la bibliothèque lance ce qu'elle affiche : la collection ouverte, sinon toute la bibliothèque. Ce choix est retenu comme les autres.
+5. R-CAD-103 · Si la sélection du jour n'a pas pu être chargée, la page l'indique mais le choix reste possible : le cadre lit alors toute la bibliothèque (R-CAD-89).
+6. R-CAD-104 · La page « Cadre » est la page d'accueil de l'application (R-APP-89). Le diaporama garde son adresse habituelle : un appareil qui ouvre le cadre au démarrage arrive directement sur ses photos, sans passer par la page de lancement.
+7. R-CAD-105 · Tant que la bibliothèque est vide, la page « Cadre » ne propose aucun choix : elle indique qu'il n'y a rien à faire défiler et propose d'ouvrir sa bibliothèque ou sa famille.
+8. R-CAD-106 · Remplace en partie R-CAD-100, R-CAD-101 et R-CAD-105 : le lancement du cadre est une partie de l'accueil (R-APP-90). Le dernier choix s'affiche en grand avec le bouton « Lancer le cadre » ; une collection supprimée ou vidée depuis laisse la place à toute la bibliothèque. Les autres choix suivent, quatre au plus avant « Voir tout ». Un cadre lancé depuis l'accueil y ramène ; sans photo à montrer, son bouton de sortie s'appelle « Retour à l'accueil ». Bibliothèque vide : l'accueil propose « Ajouter des photos ».
+
+**Messages affichés**
+
+| Situation                                  | Message                                                                                                                                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| En-tête                                    | « Cadre » — « Choisissez les photos à faire défiler : le cadre se lance en plein écran. »                                                                                            |
+| Sélection du jour                          | « 20 photos, tirées au hasard chaque jour »                                                                                                                                          |
+| Sélection du jour indisponible (R-CAD-103) | « Indisponible pour le moment »                                                                                                                                                      |
+| Sélection du jour sans photo               | « Aucune photo aujourd'hui »                                                                                                                                                         |
+| Bibliothèque vide (R-CAD-106)              | « Rien à faire défiler pour l'instant » — « Le cadre montre les photos de votre bibliothèque : ajoutez-en, ou demandez à vos proches de vous en envoyer. » et « Ajouter des photos » |
+| Réglages de l'appareil                     | « Sur cet appareil : Ajusté · 10 s · Dans l'ordre » et « Réglages du cadre »                                                                                                         |
+
 ## Choisir les photos du cadre
 
 **Ce que l'on peut faire**
 
+- Choisir les photos en lançant le cadre depuis la page « Cadre » (voir [Lancer le cadre](#lancer-le-cadre)).
 - Dans le menu « … » du diaporama, « Photos », choisir « Toute la bibliothèque », « Sélection du jour » (voir [Sélection du jour](#sélection-du-jour)) ou l'une de ses collections.
 - Faire ce choix depuis la page « Préférences », encart « Cadre de cet appareil » (voir [preferences.md](preferences.md#cadre-de-cet-appareil)).
 - Depuis la bibliothèque, afficher une collection et choisir « Lire sur le cadre » dans son menu « … », à droite du bouton « Ajouter » : le cadre s'ouvre en plein écran sur elle (voir [collections.md](collections.md)).
@@ -179,8 +211,8 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 
 **Règles**
 
-1. R-CAD-90 · La radio commence par la photo choisie, puis passe les photos qui lui sont liées : envoyées par le même ami, arrivées à 7 jours d'écart au plus, ou rangées dans les mêmes collections. Plus une photo a de liens, plus elle passe tôt ; à égalité, la plus proche dans le temps passe d'abord.
-2. R-CAD-91 · Deux photos que l'on a ajoutées soi-même ne comptent pas comme venant du même expéditeur : ce lien ne vaut que pour les photos reçues d'un ami.
+1. R-CAD-90 · La radio commence par la photo choisie, puis passe les photos qui lui sont liées : envoyées par le même proche, arrivées à 7 jours d'écart au plus, ou rangées dans les mêmes collections. Plus une photo a de liens, plus elle passe tôt ; à égalité, la plus proche dans le temps passe d'abord.
+2. R-CAD-91 · Deux photos que l'on a ajoutées soi-même ne comptent pas comme venant du même expéditeur : ce lien ne vaut que pour les photos reçues d'un proche.
 3. R-CAD-92 · Quand les photos liées ne suffisent pas, d'autres photos de la bibliothèque, tirées au hasard, complètent la radio, jusqu'à 30 photos en tout. Une photo reçue n'y entre qu'une fois découverte.
 4. R-CAD-93 · « Dans l'ordre » lit la radio dans cet ordre, en boucle ; « Aléatoire » la mélange. La vitesse et le modèle d'affichage restent ceux choisis.
 5. R-CAD-94 · La radio est construite à son lancement et ne change plus : une photo ajoutée ou découverte ensuite n'y entre pas ; une photo supprimée en sort en quelques instants. Recharger la page le même jour redonne la même suite ; seules les photos ajoutées ou découvertes entre-temps peuvent y prendre place.
@@ -209,7 +241,7 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 4. R-CAD-43 · Remplacée : le cadre n'a plus de vue bibliothèque (R-CAD-53).
 5. R-CAD-44 · La pastille additionne les photos arrivées tant qu'elle n'a pas été touchée.
 6. R-CAD-45 · Une photo supprimée depuis un autre appareil disparaît du cadre en quelques instants, sans recharger.
-7. R-CAD-76 · Une photo envoyée par un ami ne s'affiche pas à son arrivée : elle attend d'être découverte (voir [Photos reçues en attente](#photos-reçues-en-attente)). Découverte sur un autre appareil, elle entre dans le diaporama à sa date de réception, quand il lit toute la bibliothèque (R-CAD-80) ; si c'est la plus récente, les règles d'arrivée ci-dessus s'appliquent.
+7. R-CAD-76 · Une photo envoyée par un proche ne s'affiche pas à son arrivée : elle attend d'être découverte (voir [Photos reçues en attente](#photos-reçues-en-attente)). Découverte sur un autre appareil, elle entre dans le diaporama à sa date de réception, quand il lit toute la bibliothèque (R-CAD-80) ; si c'est la plus récente, les règles d'arrivée ci-dessus s'appliquent.
 
 **Messages affichés**
 

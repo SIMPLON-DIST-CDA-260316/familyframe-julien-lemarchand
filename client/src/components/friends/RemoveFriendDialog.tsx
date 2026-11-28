@@ -34,7 +34,9 @@ export function RemoveFriendDialog({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Retirer {friendship.user.displayName} de vos amis ?</AlertDialogTitle>
+          <AlertDialogTitle>
+            Retirer {friendship.user.displayName} de votre famille ?
+          </AlertDialogTitle>
           <AlertDialogDescription>
             Vous ne pourrez plus vous envoyer de photos. Chacun pourra refaire une demande.
           </AlertDialogDescription>

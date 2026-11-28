@@ -61,12 +61,22 @@ script:post-response {
     const invited = list.data.invitations.find(({ email }) => email === bru.getVar('inviteEmail'))
     expect(invited.status).to.equal('used')
   })
+  test('le nouveau compte est déjà ami de l\'admin qui l\'a invité', async () => {
+    const list = await axios.get(`${baseUrl}/api/friendships`, {
+      headers: { Cookie: newCookie.split(';')[0] },
+    })
+    const friendEmails = list.data.friends.map(({ user }) => user.email)
+    expect(friendEmails).to.include(bru.getEnvVar('adminEmail'))
+    expect(list.data.incoming).to.have.length(0)
+  })
 }
 
 docs {
   NOMINAL → 201 `{ user }`, un compte `member` à l'adresse de l'invitation,
   sans photo de profil (`avatarUrl` à `null`), et un cookie `ff_session`. Le script vérifie que ce cookie ouvre bien une
   session du nouveau compte (`GET /api/auth/me`), puis que l'admin voit
-  l'invitation « utilisée » (`GET /api/invitations`). Le cookie du nouveau
+  l'invitation « utilisée » (`GET /api/invitations`), et que le nouveau
+  compte a déjà l'admin dans `friends`, sans demande à accepter
+  (`GET /api/friendships`). Le cookie du nouveau
   compte va dans `inviteeCookie` : `friendships/` s'en sert comme tiers.
 }

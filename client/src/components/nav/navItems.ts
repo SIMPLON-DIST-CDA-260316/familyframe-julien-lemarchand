@@ -1,26 +1,11 @@
-import {
-  ImagesIcon,
-  type LucideIcon,
-  MonitorIcon,
-  SendIcon,
-  UserPlusIcon,
-  UsersIcon,
-} from 'lucide-react'
-import { useAuth } from '@/auth/AuthContext.ts'
-import { enterFullscreen } from '@/fullscreen.ts'
+import { HouseIcon, ImagesIcon, type LucideIcon, SendIcon, UsersIcon } from 'lucide-react'
+import { HOME_PATH, LIBRARY_PATH } from '@/viewerHistory.ts'
 
-// onClick runs in the click itself: the frame's full screen needs that user gesture.
-export type NavItem = { to: string; label: string; icon: LucideIcon; onClick?: () => void }
+export type NavItem = { to: string; label: string; icon: LucideIcon }
 
-const MEMBER_ITEMS: NavItem[] = [
-  { to: '/', label: 'Ma bibliothèque', icon: ImagesIcon },
+export const NAV_ITEMS: NavItem[] = [
+  { to: HOME_PATH, label: 'Accueil', icon: HouseIcon },
+  { to: LIBRARY_PATH, label: 'Ma bibliothèque', icon: ImagesIcon },
   { to: '/send', label: 'Envoyer', icon: SendIcon },
-  { to: '/frame', label: 'Cadre', icon: MonitorIcon, onClick: enterFullscreen },
-  { to: '/friends', label: 'Amis', icon: UsersIcon },
+  { to: '/friends', label: 'Famille', icon: UsersIcon },
 ]
-const ADMIN_ITEM: NavItem = { to: '/admin/invitations', label: 'Invitations', icon: UserPlusIcon }
-
-export function useNavItems(): NavItem[] {
-  const { user } = useAuth()
-  return user?.role === 'admin' ? [...MEMBER_ITEMS, ADMIN_ITEM] : MEMBER_ITEMS
-}

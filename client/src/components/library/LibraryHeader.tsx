@@ -1,10 +1,10 @@
 import { PlayIcon, PlusIcon } from 'lucide-react'
 import type { JSX, ReactNode, RefObject } from 'react'
-import { Link } from 'react-router'
 import { LayoutToggle } from '@/components/frame/LayoutToggle.tsx'
 import { Button } from '@/components/ui/button.tsx'
-import { enterFullscreen } from '@/fullscreen.ts'
+import { useLaunchFrame } from '@/hooks/useLaunchFrame.ts'
 import type { LibraryLayout } from '@/hooks/useLibraryLayout.ts'
+import type { PhotoSource } from '@/photoSource.ts'
 import { LIBRARY_BELOW_STATE } from '@/viewerHistory.ts'
 
 type LibraryHeaderProps = {
@@ -25,9 +25,16 @@ type LibraryTitleProps = {
   subtitle: string | null
   // The phone's title is the button that opens the collections.
   sheetButton: ReactNode
+  // What the play button starts: the collection shown, or the whole library.
+  source: PhotoSource
 }
 
-export function LibraryTitle({ name, subtitle, sheetButton }: LibraryTitleProps): JSX.Element {
+export function LibraryTitle({
+  name,
+  subtitle,
+  sheetButton,
+  source,
+}: LibraryTitleProps): JSX.Element {
   return (
     <div className="flex min-w-0 flex-col">
       <div className="flex min-w-0 items-center gap-1">
@@ -35,22 +42,26 @@ export function LibraryTitle({ name, subtitle, sheetButton }: LibraryTitleProps)
           <span className="hidden md:inline">{name}</span>
           {sheetButton}
         </h1>
-        <FrameModeButton />
+        <FrameModeButton source={source} />
       </div>
       <p className="min-h-5 text-sm text-muted-foreground">{subtitle}</p>
     </div>
   )
 }
 
-// Next to the title, like a playlist's play button. A phone opens the frame from the tab bar instead.
-function FrameModeButton(): JSX.Element {
+// Next to the title, like a playlist's play button: it plays what the page shows. A phone opens
+// the frame from the tab bar instead. The state: leaving the frame comes back to this library entry.
+function FrameModeButton({ source }: { source: PhotoSource }): JSX.Element {
+  const launchFrame = useLaunchFrame()
   return (
-    <Button asChild size="icon" aria-label="Mode cadre" className="ml-1 hidden md:inline-flex">
-      {/* The state: leaving the frame comes back to this library entry. Full screen is asked on
-          the click itself: browsers grant it only during a user gesture. */}
-      <Link to="/frame" state={LIBRARY_BELOW_STATE} onClick={enterFullscreen} title="Mode cadre">
-        <PlayIcon aria-hidden />
-      </Link>
+    <Button
+      size="icon"
+      aria-label="Mode cadre"
+      title="Mode cadre"
+      className="ml-1 hidden md:inline-flex"
+      onClick={() => launchFrame(source, LIBRARY_BELOW_STATE)}
+    >
+      <PlayIcon aria-hidden />
     </Button>
   )
 }

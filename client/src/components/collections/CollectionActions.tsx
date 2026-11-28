@@ -1,7 +1,6 @@
 import { MonitorIcon, PencilIcon, Trash2Icon } from 'lucide-react'
 import { type JSX, type RefObject, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { toast } from 'sonner'
 import type { Collection } from '@/collections/collection.ts'
 import { MoreButton } from '@/components/actions/MoreButton.tsx'
 import { CollectionNameDialog } from '@/components/collections/CollectionNameDialog.tsx'
@@ -12,15 +11,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu.tsx'
-import { type FrameSettings, readFrameSettings, writeFrameSettings } from '@/frameSettings.ts'
-import { enterFullscreen } from '@/fullscreen.ts'
+import { useLaunchFrame } from '@/hooks/useLaunchFrame.ts'
 import { shownButton } from '@/lib/shownButton.ts'
-import { LIBRARY_BELOW_STATE } from '@/viewerHistory.ts'
+import { LIBRARY_BELOW_STATE, libraryPath } from '@/viewerHistory.ts'
 
 type BarDialog = 'rename' | 'delete' | null
-
-const UNSAVED_SOURCE_MESSAGE =
-  'Cet appareil ne peut pas retenir ce choix. Choisissez la collection depuis le menu « … » du cadre.'
 
 type CollectionMenuItemsProps = {
   onSelect: (dialog: BarDialog) => void
@@ -44,25 +39,6 @@ type CollectionActionsProps = {
   collection: Collection
   // Where focus goes once the collection is deleted: the shown one takes it.
   fallbackRefs: RefObject<HTMLElement | null>[]
-}
-
-// The frame reads its settings as it opens: the choice is stored first. A device that cannot store
-// it would open the frame on its old photos, so the frame stays closed. Full screen comes from the
-// click itself, browsers grant it only during a gesture.
-function usePlayOnFrame(collectionId: string): () => void {
-  const navigate = useNavigate()
-  return () => {
-    const settings: FrameSettings = {
-      ...readFrameSettings(),
-      source: { kind: 'collection', collectionId },
-    }
-    if (!writeFrameSettings(settings)) {
-      toast.error(UNSAVED_SOURCE_MESSAGE)
-      return
-    }
-    enterFullscreen()
-    navigate('/frame', { state: LIBRARY_BELOW_STATE })
-  }
 }
 
 function CollectionMenuItems({ onSelect, onPlay }: CollectionMenuItemsProps): JSX.Element {
@@ -129,19 +105,19 @@ function BarDialogs({ collection, dialog, onClose, ...props }: BarDialogsProps):
 function useLeaveDeletedCollection(fallbackRefs: RefObject<HTMLElement | null>[]): () => void {
   const navigate = useNavigate()
   return () => {
-    navigate('/', { replace: true })
+    navigate(libraryPath(null), { replace: true })
     shownButton(fallbackRefs)?.focus()
   }
 }
 
-// The « … » beside the name: the menu and the dialogs it opens.
+// The shown collection's « … »: the menu and the dialogs it opens.
 export function CollectionActions({
   collection,
   fallbackRefs,
 }: CollectionActionsProps): JSX.Element {
   const [dialog, setDialog] = useState<BarDialog>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const playOnFrame = usePlayOnFrame(collection.id)
+  const launchFrame = useLaunchFrame()
   const leaveDeletedCollection = useLeaveDeletedCollection(fallbackRefs)
 
   return (
@@ -149,7 +125,9 @@ export function CollectionActions({
       <CollectionMenu
         name={collection.name}
         onSelect={setDialog}
-        onPlay={playOnFrame}
+        onPlay={() =>
+          launchFrame({ kind: 'collection', collectionId: collection.id }, LIBRARY_BELOW_STATE)
+        }
         triggerRef={triggerRef}
       />
       <BarDialogs
