@@ -43,6 +43,16 @@ export function uploadImage(jpeg: Buffer): Promise<UploadedPhoto> {
   return uploadToFolder(jpeg, 'familyframe')
 }
 
+// The demo seed: Cloudinary fetches the image itself, and with a fixed public id a second run
+// gets the stored image back instead of uploading it again.
+export async function uploadFromUrl(sourceUrl: string, publicId: string): Promise<UploadedPhoto> {
+  const { secure_url, public_id, width, height, bytes } = await cloudinary.uploader.upload(
+    sourceUrl,
+    { public_id: publicId, overwrite: false },
+  )
+  return { url: secure_url, cloudinaryId: public_id, width, height, bytes }
+}
+
 // A folder of their own: the Cloudinary console tells profile photos from library photos.
 export function uploadAvatar(jpeg: Buffer): Promise<UploadedImage> {
   return uploadToFolder(jpeg, 'familyframe/avatars')

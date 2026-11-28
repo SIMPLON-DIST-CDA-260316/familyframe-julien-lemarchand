@@ -244,6 +244,8 @@ Créés par le seed (**développement uniquement**, mots de passe publics) :
 
 Le seed efface toutes les photos, sessions et comptes avant de recréer ces deux comptes (les images restent sur Cloudinary, sans référence). Il refuse de tourner avec `NODE_ENV=production`.
 
+Pour une démo, `pnpm db:seed:demo` lance ce seed puis ajoute une famille autour du compte admin : quatre proches (mot de passe `demo-familyframe-dev`), une demande d'ami en attente, une trentaine de photos sur plusieurs jours, des photos reçues dont deux pas encore ouvertes, un historique d'envois et quatre collections. Les images viennent de [Picsum](https://picsum.photos) (licence Unsplash) et sont envoyées une seule fois sur Cloudinary, dans `familyframe/demo` : un second lancement les réutilise.
+
 Quand le schéma change sur une base qui contient déjà des photos, un nouvel index unique peut refuser de se créer. Il faut alors vider la base avant de pousser le schéma :
 
 - avec Docker : `docker compose down -v`, puis relancer
@@ -302,13 +304,14 @@ Outils de code, utilisables que l'app tourne dans Docker ou non :
 
 Sans Docker seulement (ils utilisent le `DATABASE_URL` de `server/.env`, pas la base du container) :
 
-| Script           | Rôle                                                            |
-| ---------------- | --------------------------------------------------------------- |
-| `pnpm dev`       | client + serveur en mode watch                                  |
-| `pnpm build`     | build des deux packages                                         |
-| `pnpm db:push`   | synchronise le schéma Prisma avec MongoDB                       |
-| `pnpm db:seed`   | vide la base et crée les comptes de test (refusé en production) |
-| `pnpm db:studio` | explorateur de données Prisma Studio                            |
+| Script              | Rôle                                                                |
+| ------------------- | ------------------------------------------------------------------- |
+| `pnpm dev`          | client + serveur en mode watch                                      |
+| `pnpm build`        | build des deux packages                                             |
+| `pnpm db:push`      | synchronise le schéma Prisma avec MongoDB                           |
+| `pnpm db:seed`      | vide la base et crée les comptes de test (refusé en production)     |
+| `pnpm db:seed:demo` | même chose, plus une famille, des photos et des collections de démo |
+| `pnpm db:studio`    | explorateur de données Prisma Studio                                |
 
 ## Contribuer
 
