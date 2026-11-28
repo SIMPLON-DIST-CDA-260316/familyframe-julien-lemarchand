@@ -47,11 +47,16 @@ function FriendsShortcut(): JSX.Element {
   let status = 'Retrouver vos proches'
   if (requestCount > 0) status = plural(requestCount, 'demande en attente', 'demandes en attente')
   else if (!isLoading && friendships.friends.length > 0) {
-    status = plural(friendships.friends.length, 'ami', 'amis')
+    status = plural(friendships.friends.length, 'proche', 'proches')
   }
   return (
     <Link to="/friends" className={SHORTCUT_CLASSES}>
-      <ShortcutContent icon={UsersIcon} label="Amis" status={status} pendingCount={requestCount} />
+      <ShortcutContent
+        icon={UsersIcon}
+        label="Famille"
+        status={status}
+        pendingCount={requestCount}
+      />
     </Link>
   )
 }
@@ -97,7 +102,7 @@ export function Shortcuts({ onAdd, addButtonRef }: ShortcutsProps): JSX.Element 
           <ShortcutContent
             icon={SendIcon}
             label="Envoyer une photo"
-            status="À un ou plusieurs amis"
+            status="À un ou plusieurs proches"
           />
         </Link>
         <FriendsShortcut />

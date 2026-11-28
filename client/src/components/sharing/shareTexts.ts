@@ -5,7 +5,7 @@ export type ShareOutcome =
   | { name: string; status: 'failed'; message: string }
 
 // The not_friends outcome: unknown, pending, oneself, or removed from the friends meanwhile.
-export const NOT_FRIEND_MESSAGE = 'Cette personne ne fait pas partie de vos amis.'
+export const NOT_FRIEND_MESSAGE = 'Cette personne ne fait pas partie de votre famille.'
 
 // A grid of faces has room for one word: « Marie-Claire Dupont » shows as « Marie-Claire ».
 export function firstName(displayName: string): string {

@@ -49,7 +49,7 @@ function ShareItem({ photo }: { photo: Photo }): JSX.Element {
   )
 }
 
-// Outward, to any app on the phone; « Envoyer à un ami » stays the way to a FamilyFrame friend.
+// Outward, to any app on the phone; « Envoyer à un proche » stays the way to a FamilyFrame friend.
 export function SharePhotoItem({ photo }: { photo: Photo }): JSX.Element | null {
   return CAN_SHARE_FILES ? <ShareItem photo={photo} /> : null
 }

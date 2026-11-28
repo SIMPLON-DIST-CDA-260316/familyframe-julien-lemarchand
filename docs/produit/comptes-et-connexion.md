@@ -95,14 +95,14 @@ Comment on entre dans FamilyFrame, combien de temps on y reste connecté et comm
 **Ce que l'on peut faire**
 
 - Ouvrir sans être connecté : la page de connexion et la page d'une invitation.
-- Ouvrir une fois connecté : la bibliothèque, le cadre, les amis, une page introuvable ; en plus, pour l'administrateur, les invitations.
+- Ouvrir une fois connecté : la bibliothèque, le cadre, la famille, une page introuvable ; en plus, pour l'administrateur, les invitations.
 
 **Règles**
 
 1. R-CNX-30 · Toute page autre que la connexion et l'invitation exige d'être connecté. Sans connexion, la personne est envoyée vers la page de connexion, puis ramenée à la page demandée après s'être connectée (R-CNX-05).
 2. R-CNX-31 · Une adresse inconnue ouverte sans être connecté mène d'abord à la connexion, puis à la page introuvable (voir [apparence-et-navigation.md](apparence-et-navigation.md)).
 3. R-CNX-32 · La page des invitations est réservée à l'administrateur. Un membre qui l'ouvre voit un encart d'explication avec un lien de retour, sans le formulaire (voir [invitations.md](invitations.md)).
-4. R-CNX-33 · Chaque compte ne voit que ses propres photos, ses propres amis et ses propres demandes.
+4. R-CNX-33 · Chaque compte ne voit que ses propres photos, sa propre famille et ses propres demandes.
 
 **Messages affichés**
 
@@ -113,5 +113,5 @@ Comment on entre dans FamilyFrame, combien de temps on y reste connecté et comm
 
 **Ce qui n'est pas possible**
 
-- Consulter la bibliothèque ou le cadre d'un autre compte, même celui d'un ami.
+- Consulter la bibliothèque ou le cadre d'un autre compte, même celui d'un proche.
 - Partager publiquement un lien vers une page de l'application : tout est privé.

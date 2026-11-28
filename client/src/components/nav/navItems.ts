@@ -15,7 +15,7 @@ const MEMBER_ITEMS: NavItem[] = [
   { to: HOME_PATH, label: 'Accueil', icon: HouseIcon },
   { to: LIBRARY_PATH, label: 'Ma bibliothèque', icon: ImagesIcon },
   { to: '/send', label: 'Envoyer', icon: SendIcon },
-  { to: '/friends', label: 'Amis', icon: UsersIcon },
+  { to: '/friends', label: 'Famille', icon: UsersIcon },
 ]
 const ADMIN_ITEM: NavItem = { to: '/admin/invitations', label: 'Invitations', icon: UserPlusIcon }
 

@@ -46,7 +46,7 @@ export function FriendsViewToggle({
       className="w-full bg-muted p-1"
     >
       <ToggleGroupItem value="friends" className={SEGMENT_CLASSES}>
-        Mes amis <Count value={friendCount} />
+        Mes proches <Count value={friendCount} />
       </ToggleGroupItem>
       <ToggleGroupItem value="pending" className={SEGMENT_CLASSES}>
         En attente{' '}

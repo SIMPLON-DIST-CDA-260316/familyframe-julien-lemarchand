@@ -19,7 +19,7 @@ export type FriendsPageState = {
 // Their request was waiting: mine accepted it, there is nothing left to wait for.
 function successNotice({ friendName, isAccepted }: FriendRequestSuccess): string {
   return isAccepted
-    ? `Vous êtes maintenant amis avec ${friendName}.`
+    ? `${friendName} fait maintenant partie de votre famille.`
     : `Demande envoyée à ${friendName}.`
 }
 

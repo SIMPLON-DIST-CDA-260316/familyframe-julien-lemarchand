@@ -18,20 +18,20 @@ import { useFriendships } from '@/hooks/useFriendships.ts'
 import { type FriendsPageState, useFriendsPage } from '@/hooks/useFriendsPage.ts'
 import { shownButton } from '@/lib/shownButton.ts'
 
-const ADD_FRIEND_LABEL = 'Ajouter un ami'
+const ADD_FRIEND_LABEL = 'Ajouter un proche'
 
 type PageHeaderProps = {
   onAddFriend: () => void
   addButtonRef: RefObject<HTMLButtonElement | null>
 }
 
-// A phone floats « Ajouter un ami » instead, where the thumb rests, like the library's « + ».
+// A phone floats « Ajouter un proche » instead, where the thumb rests, like the library's « + ».
 function PageHeader({ onAddFriend, addButtonRef }: PageHeaderProps): JSX.Element {
   return (
     // The button on the title's line: a long description never pushes it below.
     <header className="flex flex-col gap-1">
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold tracking-tight">Amis</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Famille</h1>
         <Button ref={addButtonRef} className="hidden md:inline-flex" onClick={onAddFriend}>
           <UserPlusIcon aria-hidden data-icon="inline-start" />
           {ADD_FRIEND_LABEL}
@@ -173,7 +173,7 @@ type AddFriendProps = {
 }
 
 // The dialog opens from the header, the empty list and, on a phone, this floating button. Focus
-// goes back to the shown « Ajouter un ami », not to Radix's opener: iOS Safari does not focus a
+// goes back to the shown « Ajouter un proche », not to Radix's opener: iOS Safari does not focus a
 // tapped button, and the empty list's button leaves with the first friend.
 function AddFriend({ page, onOpen, headerButtonRef }: AddFriendProps): JSX.Element {
   const fabRef = useRef<HTMLButtonElement>(null)

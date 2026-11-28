@@ -153,7 +153,7 @@ function MenuItems({ photo, themeClass, onOpen, children }: MenuItemsProps): JSX
       </DropdownMenuItem>
       <DropdownMenuItem onSelect={() => onOpen({ kind: 'share', photo })}>
         <SendIcon />
-        Envoyer à un ami
+        Envoyer à un proche
       </DropdownMenuItem>
       <CollectionsSubmenu
         photoId={photo.id}

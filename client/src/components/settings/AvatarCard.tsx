@@ -102,7 +102,7 @@ export function AvatarCard({ name, avatarUrl }: AvatarCardProps): JSX.Element {
   return (
     <SettingsCard
       title="Photo de profil"
-      description="Elle remplace votre initiale dans le menu et dans la liste d'amis de vos proches."
+      description="Elle remplace votre initiale dans le menu et dans la famille de vos proches."
       save={form.save}
       onSubmit={form.submit}
       isSubmitDisabled={form.file === null}

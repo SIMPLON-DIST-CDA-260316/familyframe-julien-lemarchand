@@ -27,7 +27,7 @@ export function AddFriendDialog({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent onCloseAutoFocus={onCloseAutoFocus}>
         <DialogHeader>
-          <DialogTitle>Ajouter un ami</DialogTitle>
+          <DialogTitle>Ajouter un proche</DialogTitle>
           <DialogDescription>
             Saisissez l'adresse e-mail de son compte FamilyFrame : il recevra votre demande.
           </DialogDescription>

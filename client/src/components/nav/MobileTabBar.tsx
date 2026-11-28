@@ -8,7 +8,7 @@ type Tab = { to: string; label: string; icon: LucideIcon }
 const LIBRARY_TAB: Tab = { to: LIBRARY_PATH, label: 'Bibliothèque', icon: ImagesIcon }
 const SEND_TAB: Tab = { to: '/send', label: 'Envoyer', icon: SendIcon }
 const HOME_TAB: Tab = { to: HOME_PATH, label: 'Accueil', icon: HouseIcon }
-const FRIENDS_TAB: Tab = { to: '/friends', label: 'Amis', icon: UsersIcon }
+const FRIENDS_TAB: Tab = { to: '/friends', label: 'Famille', icon: UsersIcon }
 
 // NavLink sets aria-current="page" on the active tab: the styles read it.
 const TAB_CLASSES =

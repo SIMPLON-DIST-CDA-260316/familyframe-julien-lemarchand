@@ -1,28 +1,28 @@
 # Partage
 
-Envoyer une photo à un ou plusieurs amis la leur fait parvenir comme du courrier : elle les attend, non ouverte, jusqu'à ce qu'ils la découvrent, puis entre dans leur bibliothèque. On ne peut envoyer qu'à un ami, c'est-à-dire après une demande acceptée (voir [amis.md](amis.md)).
+Envoyer une photo à un ou plusieurs proches la leur fait parvenir comme du courrier : elle les attend, non ouverte, jusqu'à ce qu'ils la découvrent, puis entre dans leur bibliothèque. On ne peut envoyer qu'à un proche, c'est-à-dire après une demande acceptée (voir [amis.md](amis.md)).
 
 ## Choisir à qui envoyer
 
 **Ce que l'on peut faire**
 
 - Ouvrir « Envoyer à des proches » depuis la page « Envoyer » ou depuis une photo de sa bibliothèque (voir les sections suivantes).
-- Voir un aperçu de la photo, puis ses amis sous forme de ronds portant leur photo de profil ou, sans photo, leur initiale.
+- Voir un aperçu de la photo, puis ses proches sous forme de ronds portant leur photo de profil ou, sans photo, leur initiale.
 - Envoyer une photo à plusieurs proches en une fois, en touchant leur visage puis un seul bouton.
-- Rechercher un ami par son nom ou son adresse e-mail quand on en a beaucoup.
+- Rechercher un proche par son nom ou son adresse e-mail quand on en a beaucoup.
 - Écrire un petit message qui accompagne la photo, si on le souhaite.
 - Fermer avec la croix, la touche Échap ou en touchant à côté.
 
 **Règles**
 
-1. R-PAR-01 · Seuls les amis acceptés apparaissent ; les demandes en attente, dans un sens comme dans l'autre, ne permettent pas d'envoyer.
-2. R-PAR-02 · La liste des amis est chargée à chaque ouverture.
-3. R-PAR-03 · Remplacée : les amis se choisissent désormais en touchant leur rond (R-PAR-44).
-4. R-PAR-04 · Le champ « Rechercher un ami » n'apparaît qu'à partir de 6 amis. La recherche porte sur le nom et l'adresse e-mail, sans tenir compte des majuscules ni des accents (« elodie » trouve « Élodie »). Un ami déjà coché le reste quand la recherche le masque.
+1. R-PAR-01 · Seuls les proches apparaissent ; les demandes en attente, dans un sens comme dans l'autre, ne permettent pas d'envoyer.
+2. R-PAR-02 · La liste des proches est chargée à chaque ouverture.
+3. R-PAR-03 · Remplacée : les proches se choisissent désormais en touchant leur rond (R-PAR-44).
+4. R-PAR-04 · Le champ « Rechercher un proche » n'apparaît qu'à partir de 6 proches. La recherche porte sur le nom et l'adresse e-mail, sans tenir compte des majuscules ni des accents (« elodie » trouve « Élodie »). Un proche déjà coché le reste quand la recherche le masque.
 5. R-PAR-05 · Remplacée : le bouton d'envoi indique le nombre de personnes choisies (R-PAR-45).
 6. R-PAR-06 · Remplacée : l'issue de l'envoi est décrite par la fermeture du panneau et la notification (R-PAR-46).
 7. R-PAR-07 · Une photo que le destinataire possède déjà (identique octet pour octet, ajoutée par lui ou reçue de quelqu'un d'autre) est refusée.
-8. R-PAR-08 · Une personne retirée des amis entre l'ouverture et l'envoi ne peut pas recevoir la photo.
+8. R-PAR-08 · Une personne retirée de la famille entre l'ouverture et l'envoi ne peut pas recevoir la photo.
 9. R-PAR-09 · Le panneau garde la photo choisie à son ouverture : si le diaporama passe à une autre photo pendant ce temps, c'est bien la photo d'origine qui est envoyée.
 10. R-PAR-44 · Remplacée : le rond porte désormais la photo de profil quand il y en a une (R-PAR-47). Les proches apparaissent avec leur prénom ; le nom complet s'affiche au survol. Leur adresse e-mail n'est pas montrée.
 11. R-PAR-45 · Le bouton indique combien de personnes recevront la photo et reste grisé tant que personne n'est choisi.
@@ -32,24 +32,24 @@ Envoyer une photo à un ou plusieurs amis la leur fait parvenir comme du courrie
 
 **Messages affichés**
 
-| Situation                            | Message                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------- |
-| En-tête                              | « Envoyer à des proches » — « Elle les attendra sur leur cadre et dans leur bibliothèque. » |
-| Chargement des amis                  | « Chargement… »                                                                             |
-| Aucun ami                            | « Vous n'avez pas encore d'amis. » et le lien « Ajouter un ami » vers la page Amis          |
-| Recherche sans résultat              | « Aucun ami ne correspond à « [texte saisi] ». »                                            |
-| Champ du message                     | « Message (facultatif) », avec le compteur « N / 200 »                                      |
-| Message trop long                    | « Le message doit faire 200 caractères au plus. »                                           |
-| Bouton                               | « Envoyer », « Envoyer à 1 personne », « Envoyer à N personnes »                            |
-| Envoi en cours                       | « Envoi… »                                                                                  |
-| Envoi réussi                         | « Envoyée à Mamie et Tata » (exemple)                                                       |
-| Le destinataire a déjà cette photo   | « Tata a déjà cette photo. »                                                                |
-| La personne n'est plus un ami        | « Cette personne ne fait pas partie de vos amis. »                                          |
-| La photo a été supprimée entre-temps | « Cette photo a déjà été supprimée. »                                                       |
+| Situation                                     | Message                                                                                      |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| En-tête                                       | « Envoyer à des proches » — « Elle les attendra sur leur cadre et dans leur bibliothèque. »  |
+| Chargement des proches                        | « Chargement… »                                                                              |
+| Aucun proche                                  | « Vous n'avez pas encore de proches. » et le lien « Ajouter un proche » vers la page Famille |
+| Recherche sans résultat                       | « Aucun proche ne correspond à « [texte saisi] ». »                                          |
+| Champ du message                              | « Message (facultatif) », avec le compteur « N / 200 »                                       |
+| Message trop long                             | « Le message doit faire 200 caractères au plus. »                                            |
+| Bouton                                        | « Envoyer », « Envoyer à 1 personne », « Envoyer à N personnes »                             |
+| Envoi en cours                                | « Envoi… »                                                                                   |
+| Envoi réussi                                  | « Envoyée à Mamie et Tata » (exemple)                                                        |
+| Le destinataire a déjà cette photo            | « Tata a déjà cette photo. »                                                                 |
+| La personne ne fait plus partie de la famille | « Cette personne ne fait pas partie de votre famille. »                                      |
+| La photo a été supprimée entre-temps          | « Cette photo a déjà été supprimée. »                                                        |
 
 **Ce qui n'est pas possible**
 
-- Envoyer à une personne qui n'est pas un ami, ou à soi-même.
+- Envoyer à une personne qui n'est pas un proche, ou à soi-même.
 - Fermer le panneau en le faisant glisser vers le bas : il se ferme avec la croix, la touche Échap ou en touchant à côté.
 - Modifier ou retirer le message une fois la photo envoyée.
 - Écrire un message différent à chaque proche dans le même envoi : il faut faire un envoi par personne.
@@ -92,11 +92,11 @@ Envoyer une photo à un ou plusieurs amis la leur fait parvenir comme du courrie
 
 **Ce que l'on peut faire**
 
-- Dans le menu « … » d'une photo, choisir « Envoyer à un ami ». Ce menu existe dans la bibliothèque, sur une photo ouverte en grand et dans le diaporama.
+- Dans le menu « … » d'une photo, choisir « Envoyer à un proche ». Ce menu existe dans la bibliothèque, sur une photo ouverte en grand et dans le diaporama.
 
 **Règles**
 
-1. R-PAR-10 · On peut envoyer toute photo de sa bibliothèque, y compris une photo que l'on a soi-même reçue d'un ami.
+1. R-PAR-10 · On peut envoyer toute photo de sa bibliothèque, y compris une photo que l'on a soi-même reçue d'un proche.
 2. R-PAR-11 · La photo reste dans la bibliothèque de l'expéditeur, inchangée.
 3. R-PAR-12 · On ne peut envoyer que ses propres photos : pas celles d'un autre compte.
 
@@ -106,7 +106,7 @@ Ceux du panneau d'envoi (voir [Choisir à qui envoyer](#choisir-à-qui-envoyer))
 
 **Ce qui n'est pas possible**
 
-- Voir la liste des amis à qui une photo a déjà été envoyée.
+- Voir la liste des proches à qui une photo a déjà été envoyée.
 
 ## Envoyer une photo depuis son appareil
 
@@ -116,10 +116,10 @@ Ceux du panneau d'envoi (voir [Choisir à qui envoyer](#choisir-à-qui-envoyer))
 
 **Règles**
 
-1. R-PAR-20 · La photo entre uniquement dans la bibliothèque de l'ami : elle n'est pas ajoutée à celle de l'expéditeur.
+1. R-PAR-20 · La photo entre uniquement dans la bibliothèque du proche : elle n'est pas ajoutée à celle de l'expéditeur.
 2. R-PAR-21 · Les règles d'ajout s'appliquent comme pour sa propre bibliothèque : formats JPEG, PNG ou WebP, 10 Mo au plus (une photo très grande ou plus lourde étant d'abord réduite, R-BIB-63), image lisible, photo préparée avant d'être gardée (4096 pixels au plus, assez pour un tirage 20×30 cm) et informations cachées retirées (voir [bibliotheque.md](bibliotheque.md#ajouter-une-photo), R-BIB-03 à R-BIB-09). Les messages d'erreur sont les mêmes.
 3. R-PAR-22 · Remplacée : l'envoi depuis l'appareil part de la page « Envoyer » ; le panneau « Ajouter une photo » ne fait plus qu'ajouter (R-PAR-71, R-BIB-67).
-4. R-PAR-23 · La notification « Photo ajoutée à votre bibliothèque. » et la vignette grisée de l'envoi en cours ne concernent que l'ajout à sa bibliothèque ; l'envoi à des amis se confirme par sa propre notification (« Envoyée à … »).
+4. R-PAR-23 · La notification « Photo ajoutée à votre bibliothèque. » et la vignette grisée de l'envoi en cours ne concernent que l'ajout à sa bibliothèque ; l'envoi à des proches se confirme par sa propre notification (« Envoyée à … »).
 5. R-PAR-24 · Remplacée : « Choisir sur l'appareil » ne prend qu'une image (R-PAR-69).
 
 **Messages affichés**
@@ -128,8 +128,8 @@ Ceux du panneau d'envoi (voir [Choisir à qui envoyer](#choisir-à-qui-envoyer))
 
 **Ce qui n'est pas possible**
 
-- Envoyer plusieurs photos à un ami en une fois : les ajouter à sa bibliothèque, puis les envoyer une par une depuis leur menu « … » ou depuis la page « Envoyer ».
-- Envoyer une photo à un ami et la garder dans sa bibliothèque en une seule action : il faut l'ajouter à sa bibliothèque, puis l'envoyer depuis son menu « … » ou par « Depuis ma bibliothèque ».
+- Envoyer plusieurs photos à un proche en une fois : les ajouter à sa bibliothèque, puis les envoyer une par une depuis leur menu « … » ou depuis la page « Envoyer ».
+- Envoyer une photo à un proche et la garder dans sa bibliothèque en une seule action : il faut l'ajouter à sa bibliothèque, puis l'envoyer depuis son menu « … » ou par « Depuis ma bibliothèque ».
 
 ## Recevoir une photo
 
@@ -138,7 +138,7 @@ Ceux du panneau d'envoi (voir [Choisir à qui envoyer](#choisir-à-qui-envoyer))
 - Voir l'annonce « Vous avez N nouvelles photos » en haut de sa bibliothèque dès qu'une photo arrive, sans recharger.
 - Toucher « Découvrir » pour voir les photos reçues une à une, en grand, avec leur expéditeur, leur date et leur message.
 - Voir la même annonce en haut de son cadre et lancer de là la même découverte.
-- Une fois découverte, la garder, la supprimer ou l'envoyer à son tour à ses propres amis, comme n'importe quelle photo de sa bibliothèque.
+- Une fois découverte, la garder, la supprimer ou l'envoyer à son tour à ses proches, comme n'importe quelle photo de sa bibliothèque.
 
 **Règles**
 
@@ -189,7 +189,7 @@ La page « Envoyer » garde la trace de ce que l'on a envoyé, comme le dossier 
 
 **Règles**
 
-1. R-PAR-58 · Un envoi fait une seule ligne dans l'historique, même envoyé à plusieurs proches en une fois. La ligne ne nomme que les proches qui ont reçu la photo : ceux qui l'avaient déjà, ou qui ne sont plus des amis, n'y figurent pas. Un envoi que personne n'a reçu ne crée pas de ligne.
+1. R-PAR-58 · Un envoi fait une seule ligne dans l'historique, même envoyé à plusieurs proches en une fois. La ligne ne nomme que les proches qui ont reçu la photo : ceux qui l'avaient déjà, ou qui ne font plus partie de la famille, n'y figurent pas. Un envoi que personne n'a reçu ne crée pas de ligne.
 2. R-PAR-59 · Chaque ligne montre la photo en petit, « À » suivi des prénoms des proches (« À Mamie et Tata »), la date de l'envoi et, s'il y en avait un, le message entre guillemets, sur deux lignes au plus.
 3. R-PAR-60 · La date se lit comme dans une boîte mail : « à l'instant » pendant la première minute, puis « il y a 5 min », « il y a 2 h » le jour même, « hier » la veille, « il y a 3 jours » jusqu'à six jours, puis le jour (« 12 novembre 2026 »). Le jour et l'heure exacts s'affichent au survol.
 4. R-PAR-61 · Les prénoms sont ceux d'aujourd'hui : si un proche change de nom, ses anciens envois portent son nouveau nom. Si plus aucun des proches n'a de compte, la ligne affiche « À un compte supprimé ».
@@ -229,9 +229,9 @@ La page « Envoyer » garde la trace de ce que l'on a envoyé, comme le dossier 
 
 **Règles**
 
-1. R-PAR-40 · Supprimer l'original chez l'expéditeur ne retire pas la photo de la bibliothèque des amis qui l'ont reçue.
+1. R-PAR-40 · Supprimer l'original chez l'expéditeur ne retire pas la photo de la bibliothèque des proches qui l'ont reçue.
 2. R-PAR-41 · Supprimer une photo reçue ne la retire pas de la bibliothèque de l'expéditeur, ni de celle des autres destinataires.
-3. R-PAR-42 · Retirer un ami ne retire aucune photo déjà échangée : chacun garde les photos qu'il a reçues.
+3. R-PAR-42 · Retirer un proche ne retire aucune photo déjà échangée : chacun garde les photos qu'il a reçues.
 4. R-PAR-43 · Après une suppression, la même photo peut de nouveau être envoyée ou ajoutée à cette bibliothèque.
 
 **Messages affichés**

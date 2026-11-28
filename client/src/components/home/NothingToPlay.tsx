@@ -13,8 +13,8 @@ export function NothingToPlay({ onAdd }: { onAdd: () => void }): JSX.Element {
       <div className="flex max-w-sm flex-col gap-1">
         <p className="font-medium">Rien à faire défiler pour l'instant</p>
         <p className="text-sm text-muted-foreground">
-          Le cadre montre les photos de votre bibliothèque : ajoutez-en, ou demandez à vos amis de
-          vous en envoyer.
+          Le cadre montre les photos de votre bibliothèque : ajoutez-en, ou demandez à vos proches
+          de vous en envoyer.
         </p>
       </div>
       <Button onClick={onAdd}>
