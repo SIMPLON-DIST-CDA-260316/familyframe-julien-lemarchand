@@ -10,6 +10,7 @@ import {
   TEMPLATE_OPTIONS,
 } from '@/components/frame/frameSettingOptions.ts'
 import { COVER_PHOTO_COUNT, LaunchCard } from '@/components/launch/LaunchCard.tsx'
+import { NothingToPlay } from '@/components/launch/NothingToPlay.tsx'
 import { PageMain } from '@/components/layout/PageMain.tsx'
 import { photoCountLabel } from '@/components/library/libraryTexts.ts'
 import { Button } from '@/components/ui/button.tsx'
@@ -29,6 +30,8 @@ type LaunchProps = {
   onLaunch: (source: PhotoSource) => void
 }
 
+type SourceCardsProps = LaunchProps & { feed: PhotoFeed }
+
 function coverUrls(photos: Photo[]): string[] {
   return photos.slice(0, COVER_PHOTO_COUNT).map(({ thumbnailUrl }) => thumbnailUrl)
 }
@@ -44,11 +47,11 @@ function dailySubtitle(daily: SelectedIds, photos: Photo[]): string {
   if (daily.status === 'loading') return LOADING_LABEL
   // The frame plays the library meanwhile (R-CAD-89): the card stays usable.
   if (daily.status === 'unavailable') return 'Indisponible pour le moment'
+  if (photos.length === 0) return "Aucune photo aujourd'hui"
   return `${photoCountLabel(photos.length)}, tirées au hasard chaque jour`
 }
 
-function SourceCards({ lastSource, onLaunch }: LaunchProps): JSX.Element {
-  const feed = usePhotoFeed()
+function SourceCards({ feed, lastSource, onLaunch }: SourceCardsProps): JSX.Element {
   const daily = useDailySelection(true)
   const todays = dailyPhotos(feed, daily)
   const isLast = (source: PhotoSource): boolean => sourceKey(source) === sourceKey(lastSource)
@@ -130,7 +133,9 @@ function PlaybackSummary(): JSX.Element {
 export default function FrameLaunchPage(): JSX.Element {
   const { source } = useFrameSettings()
   const launchFrame = useLaunchFrame()
+  const feed = usePhotoFeed()
   const launch = (chosen: PhotoSource): void => launchFrame(chosen, LAUNCHER_BELOW_STATE)
+  const isLibraryEmpty = feed.status === 'loaded' && feed.photos.length === 0
   return (
     <PageMain className="pb-10">
       <header className="flex flex-col gap-1">
@@ -139,8 +144,14 @@ export default function FrameLaunchPage(): JSX.Element {
           Choisissez les photos à faire défiler : le cadre se lance en plein écran.
         </p>
       </header>
-      <SourceCards lastSource={source} onLaunch={launch} />
-      <CollectionCards lastSource={source} onLaunch={launch} />
+      {isLibraryEmpty ? (
+        <NothingToPlay />
+      ) : (
+        <>
+          <SourceCards feed={feed} lastSource={source} onLaunch={launch} />
+          <CollectionCards lastSource={source} onLaunch={launch} />
+        </>
+      )}
       <PlaybackSummary />
     </PageMain>
   )

@@ -137,15 +137,18 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 4. R-CAD-102 · Le bouton lecture ▶ de la bibliothèque lance ce qu'elle affiche : la collection ouverte, sinon toute la bibliothèque. Ce choix est retenu comme les autres.
 5. R-CAD-103 · Si la sélection du jour n'a pas pu être chargée, la page l'indique mais le choix reste possible : le cadre lit alors toute la bibliothèque (R-CAD-89).
 6. R-CAD-104 · La page « Cadre » est la page d'accueil de l'application (R-APP-89). Le diaporama garde son adresse habituelle : un appareil qui ouvre le cadre au démarrage arrive directement sur ses photos, sans passer par la page de lancement.
+7. R-CAD-105 · Tant que la bibliothèque est vide, la page « Cadre » ne propose aucun choix : elle indique qu'il n'y a rien à faire défiler et propose d'ouvrir sa bibliothèque ou ses amis.
 
 **Messages affichés**
 
-| Situation                                  | Message                                                                                   |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| En-tête                                    | « Cadre » — « Choisissez les photos à faire défiler : le cadre se lance en plein écran. » |
-| Sélection du jour                          | « 20 photos, tirées au hasard chaque jour »                                               |
-| Sélection du jour indisponible (R-CAD-103) | « Indisponible pour le moment »                                                           |
-| Réglages de l'appareil                     | « Sur cet appareil : Ajusté · 10 s · Dans l'ordre » et « Réglages du cadre »              |
+| Situation                                  | Message                                                                                                                                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| En-tête                                    | « Cadre » — « Choisissez les photos à faire défiler : le cadre se lance en plein écran. »                                                                                                           |
+| Sélection du jour                          | « 20 photos, tirées au hasard chaque jour »                                                                                                                                                         |
+| Sélection du jour indisponible (R-CAD-103) | « Indisponible pour le moment »                                                                                                                                                                     |
+| Sélection du jour sans photo               | « Aucune photo aujourd'hui »                                                                                                                                                                        |
+| Bibliothèque vide (R-CAD-105)              | « Rien à faire défiler pour l'instant » — « Le cadre montre les photos de votre bibliothèque : ajoutez-en, ou demandez à vos amis de vous en envoyer. », « Ouvrir ma bibliothèque » et « Mes amis » |
+| Réglages de l'appareil                     | « Sur cet appareil : Ajusté · 10 s · Dans l'ordre » et « Réglages du cadre »                                                                                                                        |
 
 ## Choisir les photos du cadre
 
