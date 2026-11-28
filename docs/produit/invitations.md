@@ -84,6 +84,7 @@ Personne ne s'inscrit seul dans FamilyFrame : l'administrateur crée un lien d'i
 
 - Ouvrir le lien reçu, choisir son nom et son mot de passe, et créer son compte.
 - Arriver connecté sur sa bibliothèque, sans passer par la page de connexion.
+- Retrouver tout de suite dans sa famille la personne qui l'a invitée.
 
 **Règles**
 
@@ -98,6 +99,7 @@ Personne ne s'inscrit seul dans FamilyFrame : l'administrateur crée un lien d'i
 9. R-INV-38 · Une personne déjà connectée qui ouvre un lien d'invitation ne voit pas le formulaire : un encart lui indique sous quel nom elle est connectée et propose « Se déconnecter ». Le lien n'est pas consommé.
 10. R-INV-39 · Après la création, la personne est connectée sur cet appareil (mêmes règles que [Rester connecté](comptes-et-connexion.md#rester-connecté)) et arrive sur sa bibliothèque.
 11. R-INV-40 · Si deux personnes utilisent le même lien en même temps, un seul compte est créé ; l'autre reçoit le message « Un compte existe déjà pour cette adresse e-mail. ».
+12. R-INV-42 · Dès la création du compte, la personne invitée fait partie de la famille de celui qui l'a invitée : aucune demande à envoyer ni à accepter. Chacun voit l'autre parmi ses proches sur la page « Famille » et peut lui envoyer des photos tout de suite.
 
 **Messages affichés**
 

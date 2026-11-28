@@ -125,8 +125,14 @@ async function acceptInvitation(
     })
     throw new AppError('ACCOUNT_EXISTS')
   }
+  // Before markUsed: « used » in the admin's list means the sign-up went through, link included.
+  await repository.linkToInviter(invitation.invitedById, user.id)
   await repository.markUsed(invitation.id, now())
-  logger.info('invitation.accepted', { invitationId: invitation.id, userId: user.id })
+  logger.info('invitation.accepted', {
+    invitationId: invitation.id,
+    userId: user.id,
+    inviterId: invitation.invitedById,
+  })
   return toPublicUser(user, deps.avatarUrl)
 }
 
