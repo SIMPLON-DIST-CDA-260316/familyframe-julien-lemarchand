@@ -43,6 +43,8 @@ RUN pnpm install --frozen-lockfile --filter server --prod
 
 FROM base AS main
 
+ENV NODE_ENV=production
+
 # pnpm range les paquets dans /app/node_modules et y fait pointer /app/server/node_modules : on copie les deux.
 COPY --from=prod-deps /app/node_modules /app/node_modules
 COPY --from=prod-deps /app/server/node_modules ./node_modules
