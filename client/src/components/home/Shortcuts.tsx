@@ -1,10 +1,8 @@
-import { ImagePlusIcon, type LucideIcon, SendIcon, UserPlusIcon, UsersIcon } from 'lucide-react'
+import { ImagePlusIcon, type LucideIcon, SendIcon, UsersIcon } from 'lucide-react'
 import type { JSX, RefObject } from 'react'
 import { Link } from 'react-router'
-import { useAuth } from '@/auth/AuthContext.ts'
 import { Badge } from '@/components/ui/badge.tsx'
 import { useFriendships } from '@/hooks/useFriendships.ts'
-import { useInvitations } from '@/hooks/useInvitations.ts'
 
 const SHORTCUT_CLASSES =
   'flex items-center gap-3 rounded-lg border bg-card p-3 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50'
@@ -61,21 +59,6 @@ function FriendsShortcut(): JSX.Element {
   )
 }
 
-// Admin only: a member is refused the invitations list.
-function InvitationsShortcut(): JSX.Element {
-  const { invitations } = useInvitations()
-  const pendingCount = invitations.filter(({ status }) => status === 'pending').length
-  const status =
-    pendingCount > 0
-      ? plural(pendingCount, 'invitation en cours', 'invitations en cours')
-      : 'Inviter un proche'
-  return (
-    <Link to="/admin/invitations" className={SHORTCUT_CLASSES}>
-      <ShortcutContent icon={UserPlusIcon} label="Invitations" status={status} />
-    </Link>
-  )
-}
-
 // Ways into the other pages, each with what waits there: the sidebar already lists the pages.
 type ShortcutsProps = {
   onAdd: () => void
@@ -84,7 +67,6 @@ type ShortcutsProps = {
 }
 
 export function Shortcuts({ onAdd, addButtonRef }: ShortcutsProps): JSX.Element {
-  const { user } = useAuth()
   return (
     <section aria-labelledby="home-shortcuts" className="flex flex-col gap-4">
       <h2 id="home-shortcuts" className="text-lg font-semibold tracking-tight">
@@ -106,7 +88,6 @@ export function Shortcuts({ onAdd, addButtonRef }: ShortcutsProps): JSX.Element 
           />
         </Link>
         <FriendsShortcut />
-        {user?.role === 'admin' && <InvitationsShortcut />}
       </div>
     </section>
   )

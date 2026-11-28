@@ -106,10 +106,9 @@ Comment on entre dans FamilyFrame, combien de temps on y reste connecté et comm
 
 **Messages affichés**
 
-| Situation                                    | Message                                                                                                   |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Un membre ouvre la page des invitations      | « Invitations » — « Cette page est réservée à l'administrateur. » et le lien « Retour à la bibliothèque » |
-| Action d'administration tentée par un membre | « Cette action est réservée à l'administrateur. »                                                         |
+| Situation                                    | Message                                           |
+| -------------------------------------------- | ------------------------------------------------- |
+| Action d'administration tentée par un membre | « Cette action est réservée à l'administrateur. » |
 
 **Ce qui n'est pas possible**
 

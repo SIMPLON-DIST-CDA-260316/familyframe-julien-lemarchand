@@ -1,14 +1,12 @@
 import type { JSX } from 'react'
-import { BrowserRouter, Outlet, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router'
 import { AuthProvider } from './auth/AuthProvider.tsx'
-import { RequireAdmin } from './auth/RequireAdmin.tsx'
 import { RequireAuth } from './auth/RequireAuth.tsx'
 import { CollectionsProvider } from './collections/CollectionsProvider.tsx'
 import { AccountBar } from './components/auth/AccountBar.tsx'
 import { AppSidebar } from './components/nav/AppSidebar.tsx'
 import { MobileTabBar } from './components/nav/MobileTabBar.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
-import AdminInvitationsPage from './pages/AdminInvitationsPage.tsx'
 import FramePage from './pages/FramePage.tsx'
 import FriendsPage from './pages/FriendsPage.tsx'
 import HomePage from './pages/HomePage.tsx'
@@ -79,14 +77,8 @@ function AppRoutes(): JSX.Element {
             <Route path="/send" element={<SendPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
-            <Route
-              path="/admin/invitations"
-              element={
-                <RequireAdmin>
-                  <AdminInvitationsPage />
-                </RequireAdmin>
-              }
-            />
+            {/* The invitations moved into « Famille »: an old bookmark lands there. */}
+            <Route path="/admin/invitations" element={<Navigate to="/friends" replace />} />
           </Route>
           {/* Behind RequireAuth: a logged-out visitor goes to /login, as for any other page. */}
           <Route path="*" element={<NotFoundPage />} />

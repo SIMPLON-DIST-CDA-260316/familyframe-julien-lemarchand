@@ -14,6 +14,9 @@ export type FriendsPageState = {
   setView: (view: FriendsView) => void
   notice: string
   handleRequestDone: (result: FriendRequestResult) => void
+  // Grows with each invitation link made from the dialog: the admin's list reloads on it.
+  invitedCount: number
+  countInvitation: () => void
 }
 
 // Their request was waiting: mine accepted it, there is nothing left to wait for.
@@ -27,6 +30,7 @@ export function useFriendsPage(reload: () => Promise<void>): FriendsPageState {
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [view, setView] = useState<FriendsView | null>(null)
   const [notice, setNotice] = useState('')
+  const [invitedCount, setInvitedCount] = useState(0)
   // A list action makes the last success notice stale.
   const actions = useFriendshipActions(async () => {
     setNotice('')
@@ -44,5 +48,15 @@ export function useFriendsPage(reload: () => Promise<void>): FriendsPageState {
     setView(result.isAccepted ? 'friends' : 'pending')
   }
 
-  return { actions, isDialogOpen, setIsDialogOpen, view, setView, notice, handleRequestDone }
+  return {
+    actions,
+    isDialogOpen,
+    setIsDialogOpen,
+    view,
+    setView,
+    notice,
+    handleRequestDone,
+    invitedCount,
+    countInvitation: () => setInvitedCount((count) => count + 1),
+  }
 }

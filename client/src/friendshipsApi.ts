@@ -1,4 +1,4 @@
-import { errorMessage, UNAUTHORIZED_STATUS } from '@/api.ts'
+import { type ApiErrorCode, errorCode, errorMessage, UNAUTHORIZED_STATUS } from '@/api.ts'
 import { type FriendshipList, isFriendshipBody, isFriendshipList } from '@/friendship.ts'
 
 export type FriendshipListResult =
@@ -8,10 +8,11 @@ export type FriendshipListResult =
 // The page reloads the whole list after every action: a success carries nothing more.
 export type FriendshipActionResult = { isSuccess: true } | { isSuccess: false; message: string }
 
-// isAccepted: their request was waiting, mine accepted it (200 instead of 201).
+// isAccepted: their request was waiting, mine accepted it (200 instead of 201). code: an admin
+// is offered an invitation for an address without an account (USER_NOT_FOUND).
 export type FriendRequestResult =
   | { isSuccess: true; isAccepted: boolean; friendName: string }
-  | { isSuccess: false; message: string }
+  | { isSuccess: false; message: string; code: ApiErrorCode | null }
 
 const OK_STATUS = 200
 
@@ -64,9 +65,9 @@ export async function postFriendRequest(
       const { displayName } = data.friendship.user
       return { isSuccess: true, isAccepted: res.status === OK_STATUS, friendName: displayName }
     }
-    return { isSuccess: false, message: errorMessage(data) }
+    return { isSuccess: false, message: errorMessage(data), code: errorCode(data) }
   } catch {
-    return { isSuccess: false, message: errorMessage(null) }
+    return { isSuccess: false, message: errorMessage(null), code: null }
   }
 }
 

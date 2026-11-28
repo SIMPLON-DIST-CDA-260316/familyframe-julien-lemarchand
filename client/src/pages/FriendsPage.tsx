@@ -5,6 +5,7 @@ import { AddFriendDialog } from '@/components/friends/AddFriendDialog.tsx'
 import { FriendshipSection } from '@/components/friends/FriendshipSection.tsx'
 import { FriendsSkeleton } from '@/components/friends/FriendsSkeleton.tsx'
 import { type FriendsView, FriendsViewToggle } from '@/components/friends/FriendsViewToggle.tsx'
+import { AdminInvitations } from '@/components/friends/InvitationsSection.tsx'
 import { NoFriendsYet } from '@/components/friends/NoFriendsYet.tsx'
 import { NoPendingRequests } from '@/components/friends/NoPendingRequests.tsx'
 import { RemoveFriendDialog } from '@/components/friends/RemoveFriendDialog.tsx'
@@ -188,6 +189,7 @@ function AddFriend({ page, onOpen, headerButtonRef }: AddFriendProps): JSX.Eleme
         isOpen={page.isDialogOpen}
         onOpenChange={page.setIsDialogOpen}
         onDone={page.handleRequestDone}
+        onInvited={page.countInvitation}
         onCloseAutoFocus={returnFocus}
       />
     </>
@@ -216,6 +218,7 @@ export default function FriendsPage(): JSX.Element {
           onAddFriend={openDialog}
         />
       )}
+      <AdminInvitations invitedCount={page.invitedCount} />
       <AddFriend page={page} onOpen={openDialog} headerButtonRef={headerButtonRef} />
     </PageMain>
   )

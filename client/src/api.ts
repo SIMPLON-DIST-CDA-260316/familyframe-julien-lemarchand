@@ -79,9 +79,15 @@ function isApiErrorCode(value: unknown): value is ApiErrorCode {
   return typeof value === 'string' && Object.hasOwn(ERROR_MESSAGES, value)
 }
 
-export function errorMessage(body: unknown): string {
+// null for an answer that is not one of ours: a stopped API, a network failure.
+export function errorCode(body: unknown): ApiErrorCode | null {
   if (typeof body === 'object' && body !== null && 'error' in body && isApiErrorCode(body.error)) {
-    return ERROR_MESSAGES[body.error]
+    return body.error
   }
-  return GENERIC_MESSAGE
+  return null
+}
+
+export function errorMessage(body: unknown): string {
+  const code = errorCode(body)
+  return code === null ? GENERIC_MESSAGE : ERROR_MESSAGES[code]
 }

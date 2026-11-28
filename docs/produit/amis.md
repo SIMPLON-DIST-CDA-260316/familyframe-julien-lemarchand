@@ -1,6 +1,6 @@
 # Famille
 
-Deux membres se lient quand l'un envoie une demande et que l'autre l'accepte : chacun rejoint alors la famille de l'autre, et devient pour lui un proche. Le lien est réciproque : chacun peut envoyer des photos à l'autre (voir [partage.md](partage.md)). Tout se passe sur la page « Famille ».
+Deux membres se lient quand l'un envoie une demande et que l'autre l'accepte : chacun rejoint alors la famille de l'autre, et devient pour lui un proche. Le lien est réciproque : chacun peut envoyer des photos à l'autre (voir [partage.md](partage.md)). Une personne invitée par l'administrateur rejoint sa famille dès son inscription, sans demande (voir [invitations.md](invitations.md)). Tout se passe sur la page « Famille ».
 
 ## Consulter sa famille et ses demandes
 
@@ -20,16 +20,18 @@ Deux membres se lient quand l'un envoie une demande et que l'autre l'accepte : c
 6. R-AMI-06 · Les listes ne se mettent pas à jour toutes seules quand l'autre personne agit : il faut recharger la page pour voir sa réponse. Elles se rechargent en revanche après chacune de ses propres actions, réussie ou non.
 7. R-AMI-07 · L'administrateur est un membre comme les autres sur cette page : il a ses propres proches et demandes.
 8. R-AMI-45 · Chaque ligne montre un rond qui porte la photo de profil de l'autre personne, ou sa première lettre en majuscule quand elle n'en a pas.
+9. R-AMI-48 · Pour l'administrateur, la page « Famille » montre aussi « Invitations envoyées » : chaque invitation avec son adresse, son état (« En attente », « Utilisée », « Expirée ») et sa date d'expiration ou de création. Elle remplace la page « Invitations » (R-APP-92).
 
 **Messages affichés**
 
-| Situation                        | Message                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| En-tête de la page               | « Famille » — « Les proches à qui vous pouvez envoyer des photos. »                                                       |
-| Chargement                       | formes grises (R-APP-71), « Chargement… » pour les lecteurs d'écran                                                       |
-| Chargement impossible (R-APP-73) | Le motif, et le bouton « Réessayer »                                                                                      |
-| Aucun proche                     | « Pas encore de proches » — « Ajoutez un proche pour pouvoir lui envoyer vos photos. » et le bouton « Ajouter un proche » |
-| Aucune demande en attente        | « Aucune demande en attente » — « Les demandes que vous recevez ou envoyez apparaissent ici jusqu'à leur réponse. »       |
+| Situation                              | Message                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| En-tête de la page                     | « Famille » — « Les proches à qui vous pouvez envoyer des photos. »                                                       |
+| Chargement                             | formes grises (R-APP-71), « Chargement… » pour les lecteurs d'écran                                                       |
+| Chargement impossible (R-APP-73)       | Le motif, et le bouton « Réessayer »                                                                                      |
+| Aucun proche                           | « Pas encore de proches » — « Ajoutez un proche pour pouvoir lui envoyer vos photos. » et le bouton « Ajouter un proche » |
+| Aucune demande en attente              | « Aucune demande en attente » — « Les demandes que vous recevez ou envoyez apparaissent ici jusqu'à leur réponse. »       |
+| Invitations (administrateur, R-AMI-48) | « Invitations envoyées » — « Un lien perdu ? Ajoutez de nouveau ce proche : un nouveau lien remplace l'ancien. »          |
 
 **Ce qui n'est pas possible**
 
@@ -56,21 +58,25 @@ Deux membres se lient quand l'un envoie une demande et que l'autre l'accepte : c
 9. R-AMI-18 · En cas d'échec, la fenêtre reste ouverte avec le message d'erreur et l'adresse saisie. Modifier l'adresse efface le message.
 10. R-AMI-19 · La personne qui reçoit la demande la voit sous « Demandes reçues » à son prochain chargement de la page (R-AMI-06).
 11. R-AMI-46 · Sur un téléphone, « Ajouter un proche » est un bouton rond en bas à droite de l'écran, comme le « + » de la bibliothèque (R-APP-76) ; il n'est plus en haut de la page. Quand la fenêtre d'ajout se ferme, la navigation au clavier reprend sur le bouton « Ajouter un proche » affiché : celui du haut de la page sur un ordinateur, le bouton rond sur un téléphone (qui réapparaît s'il s'était effacé), même si la fenêtre avait été ouverte depuis la vue « Mes proches » vide.
+12. R-AMI-47 · Remplace en partie R-AMI-11 pour l'administrateur : quand l'adresse ne correspond à aucun compte, la fenêtre ne montre pas d'erreur mais propose d'inviter cette personne avec « Créer un lien d'invitation ». Le lien s'affiche alors dans la fenêtre, à copier ou à partager, et la liste « Invitations envoyées » se met à jour. La personne invitée rejoint la famille de l'administrateur dès son inscription (voir [invitations.md](invitations.md)). Pour un membre, rien ne change : le message d'erreur s'affiche.
 
 **Messages affichés**
 
-| Situation                                | Message                                                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Fenêtre d'ajout                          | « Ajouter un proche » — « Saisissez l'adresse e-mail de son compte FamilyFrame : il recevra votre demande. » |
-| Champ de saisie                          | « E-mail du proche »                                                                                         |
-| Envoi en cours                           | « Envoi… » (sur le bouton « Envoyer la demande »)                                                            |
-| Demande envoyée                          | « Demande envoyée à [nom]. »                                                                                 |
-| L'autre avait déjà demandé : lien conclu | « [nom] fait maintenant partie de votre famille. »                                                           |
-| Adresse mal formée                       | « Adresse e-mail invalide. »                                                                                 |
-| Aucun compte pour cette adresse          | « Aucun compte n'utilise cette adresse e-mail. Demandez à l'administrateur d'inviter cette personne. »       |
-| Sa propre adresse                        | « Vous ne pouvez pas vous ajouter vous-même. »                                                               |
-| Déjà dans la famille                     | « Cette personne fait déjà partie de votre famille. »                                                        |
-| Demande déjà envoyée, sans réponse       | « Vous avez déjà envoyé une demande à cette personne : elle attend sa réponse. »                             |
+| Situation                                      | Message                                                                                                                                                                                                   |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fenêtre d'ajout                                | « Ajouter un proche » — « Saisissez l'adresse e-mail de son compte FamilyFrame : il recevra votre demande. »                                                                                              |
+| Fenêtre d'ajout (administrateur)               | « Ajouter un proche » — « Saisissez son adresse e-mail : avec un compte FamilyFrame, il reçoit votre demande ; sans compte, vous pourrez l'inviter. »                                                     |
+| Champ de saisie                                | « E-mail du proche »                                                                                                                                                                                      |
+| Envoi en cours                                 | « Envoi… » (sur le bouton « Ajouter »)                                                                                                                                                                    |
+| Adresse sans compte (administrateur, R-AMI-47) | « Personne n'utilise encore [adresse] sur FamilyFrame. Invitez cette personne : elle rejoindra votre famille dès son inscription. » et « Créer un lien d'invitation » (« Création… » pendant la création) |
+| Invitation créée (R-AMI-47)                    | « Lien d'invitation », « Copier le lien » (« Lien copié »), « Partager le lien » et « Envoyez ce lien vous-même. Il sert une seule fois, pendant 7 jours, et ne sera plus affiché. »                      |
+| Demande envoyée                                | « Demande envoyée à [nom]. »                                                                                                                                                                              |
+| L'autre avait déjà demandé : lien conclu       | « [nom] fait maintenant partie de votre famille. »                                                                                                                                                        |
+| Adresse mal formée                             | « Adresse e-mail invalide. »                                                                                                                                                                              |
+| Aucun compte pour cette adresse                | « Aucun compte n'utilise cette adresse e-mail. Demandez à l'administrateur d'inviter cette personne. »                                                                                                    |
+| Sa propre adresse                              | « Vous ne pouvez pas vous ajouter vous-même. »                                                                                                                                                            |
+| Déjà dans la famille                           | « Cette personne fait déjà partie de votre famille. »                                                                                                                                                     |
+| Demande déjà envoyée, sans réponse             | « Vous avez déjà envoyé une demande à cette personne : elle attend sa réponse. »                                                                                                                          |
 
 **Ce qui n'est pas possible**
 
