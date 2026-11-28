@@ -1,6 +1,6 @@
-// The home page is the frame's launch page, where one picks the photos to play. The slideshow
-// keeps /frame: the address a wall frame opens at start-up.
-export const FRAME_LAUNCH_PATH = '/'
+// The home page launches the frame and leads to the other pages. The slideshow keeps /frame: the
+// address a wall frame opens at start-up.
+export const HOME_PATH = '/'
 export const FRAME_PLAY_PATH = '/frame'
 export const LIBRARY_PATH = '/library'
 
@@ -16,8 +16,8 @@ export const RADIO_PARAM = 'radio'
 // Set on an entry pushed over the library: closing goes back to that entry instead of adding one.
 export const LIBRARY_BELOW_STATE = { isLibraryBelow: true }
 
-// Set on a slideshow opened from the launch page: leaving it goes back there.
-export const LAUNCHER_BELOW_STATE = { isLauncherBelow: true }
+// Set on an entry pushed over the home page: leaving it goes back there.
+export const HOME_BELOW_STATE = { isHomeBelow: true }
 
 export type PhotoPage = typeof LIBRARY_PATH | typeof FRAME_PLAY_PATH
 
@@ -30,12 +30,12 @@ export function isLibraryBelow(state: unknown): boolean {
   )
 }
 
-export function isLauncherBelow(state: unknown): boolean {
+export function isHomeBelow(state: unknown): boolean {
   return (
     typeof state === 'object' &&
     state !== null &&
-    'isLauncherBelow' in state &&
-    state.isLauncherBelow === true
+    'isHomeBelow' in state &&
+    state.isHomeBelow === true
   )
 }
 

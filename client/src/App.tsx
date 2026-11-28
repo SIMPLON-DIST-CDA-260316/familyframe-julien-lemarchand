@@ -9,9 +9,9 @@ import { AppSidebar } from './components/nav/AppSidebar.tsx'
 import { MobileTabBar } from './components/nav/MobileTabBar.tsx'
 import { Toaster } from './components/ui/sonner.tsx'
 import AdminInvitationsPage from './pages/AdminInvitationsPage.tsx'
-import FrameLaunchPage from './pages/FrameLaunchPage.tsx'
 import FramePage from './pages/FramePage.tsx'
 import FriendsPage from './pages/FriendsPage.tsx'
+import HomePage from './pages/HomePage.tsx'
 import InvitePage from './pages/InvitePage.tsx'
 import LibraryPage from './pages/LibraryPage.tsx'
 import LoginPage from './pages/LoginPage.tsx'
@@ -19,7 +19,7 @@ import NotFoundPage from './pages/NotFoundPage.tsx'
 import SendPage from './pages/SendPage.tsx'
 import SettingsPage from './pages/SettingsPage.tsx'
 import { UploadsProvider } from './upload/UploadsProvider.tsx'
-import { FRAME_LAUNCH_PATH, FRAME_PLAY_PATH, LIBRARY_PATH } from './viewerHistory.ts'
+import { FRAME_PLAY_PATH, HOME_PATH, LIBRARY_PATH } from './viewerHistory.ts'
 
 // One layout route guards every logged-in page, instead of wrapping each one. The collections
 // load once for all of them: the library, the menus and the frame show the same list. The upload
@@ -74,7 +74,7 @@ function AppRoutes(): JSX.Element {
         <Route path={FRAME_PLAY_PATH} element={<FramePage />} />
         <Route element={<AccountBarLayout />}>
           <Route element={<TabBarLayout />}>
-            <Route path={FRAME_LAUNCH_PATH} element={<FrameLaunchPage />} />
+            <Route path={HOME_PATH} element={<HomePage />} />
             <Route path={LIBRARY_PATH} element={<LibraryPage />} />
             <Route path="/send" element={<SendPage />} />
             <Route path="/friends" element={<FriendsPage />} />

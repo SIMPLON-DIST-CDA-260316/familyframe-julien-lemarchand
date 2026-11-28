@@ -125,7 +125,8 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 
 **Ce que l'on peut faire**
 
-- Ouvrir la page « Cadre » depuis la barre latérale d'un ordinateur ou la barre d'onglets d'un téléphone : elle propose « Toute la bibliothèque », « Sélection du jour » et chaque collection, avec un aperçu de leurs photos et leur nombre.
+- Depuis l'accueil (« Accueil » dans la barre latérale d'un ordinateur ou la barre d'onglets d'un téléphone), relancer le dernier choix avec « Lancer le cadre ».
+- Juste en dessous, choisir d'autres photos : « Toute la bibliothèque », « Sélection du jour » ou une collection, avec un aperçu de leurs photos et leur nombre ; « Voir tout » affiche les choix qui ne tiennent pas sur une ligne.
 - Toucher l'un de ces choix pour lancer le cadre en plein écran sur ces photos.
 - Voir, en bas de la page, comment le cadre de cet appareil défile (affichage, vitesse, lecture), et ouvrir « Réglages du cadre » pour les changer.
 
@@ -138,6 +139,7 @@ Le cadre n'a plus de vue bibliothèque : voir R-CAD-53. Les règles ci-dessous g
 5. R-CAD-103 · Si la sélection du jour n'a pas pu être chargée, la page l'indique mais le choix reste possible : le cadre lit alors toute la bibliothèque (R-CAD-89).
 6. R-CAD-104 · La page « Cadre » est la page d'accueil de l'application (R-APP-89). Le diaporama garde son adresse habituelle : un appareil qui ouvre le cadre au démarrage arrive directement sur ses photos, sans passer par la page de lancement.
 7. R-CAD-105 · Tant que la bibliothèque est vide, la page « Cadre » ne propose aucun choix : elle indique qu'il n'y a rien à faire défiler et propose d'ouvrir sa bibliothèque ou ses amis.
+8. R-CAD-106 · Remplace en partie R-CAD-100, R-CAD-101 et R-CAD-105 : le lancement du cadre est une partie de l'accueil (R-APP-90). Le dernier choix s'affiche en grand avec le bouton « Lancer le cadre » ; une collection supprimée ou vidée depuis laisse la place à toute la bibliothèque. Les autres choix suivent, quatre au plus avant « Voir tout ». Un cadre lancé depuis l'accueil y ramène ; sans photo à montrer, son bouton de sortie s'appelle « Retour à l'accueil ». Bibliothèque vide : l'accueil propose « Ajouter des photos ».
 
 **Messages affichés**
 

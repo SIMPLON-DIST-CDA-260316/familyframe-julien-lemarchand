@@ -256,13 +256,14 @@ Aucun message : les mots « Installer » ou « Ajouter à l'écran d'accueil » 
 16. R-APP-87 · Sur un ordinateur, la bibliothèque prend toute la largeur à droite de la barre latérale. Les pages faites d'un formulaire ou d'une liste (« Envoyer », « Amis », « Invitations », préférences) sont plus étroites et centrées ; leur bouton principal se place sur la ligne du titre, la description en dessous.
 17. R-APP-88 · Remplace R-APP-64 : « Cadre », dans la barre latérale comme dans la barre d'onglets, ouvre la page de lancement du cadre (R-CAD-99) ; le plein écran vient quand on y choisit des photos.
 18. R-APP-89 · Remplace en partie R-APP-67, R-APP-85, R-CNX-05, R-CNX-06 et R-INV-39 : la page « Cadre » est la page d'accueil. On y arrive après la connexion ou la création de son compte (sauf si une autre page avait été demandée), et « FamilyFrame » y ramène. « Cadre » vient en premier dans la barre latérale et dans la barre d'onglets : « Cadre », « Bibliothèque », « Envoyer », « Amis ». La page introuvable propose « Retour à l'accueil ».
+19. R-APP-90 · Remplace en partie R-APP-89 : la page d'accueil s'appelle « Accueil » (une maison) dans la barre latérale et la barre d'onglets : « Accueil », « Bibliothèque », « Envoyer », « Amis ». Elle s'ouvre sur « Bonjour » et le nom de la personne, puis montre, de haut en bas : l'annonce des nouvelles photos reçues quand il y en a (comme dans la bibliothèque), le lancement du cadre (voir [cadre.md](cadre.md#lancer-le-cadre)), des raccourcis (« Ajouter des photos », qui ouvre directement le panneau d'ajout, « Envoyer une photo », « Amis » avec le nombre de demandes en attente ou d'amis, et pour l'administrateur « Invitations » avec le nombre d'invitations en cours), enfin les huit photos les plus récentes, qui s'ouvrent en grand, et « Ma bibliothèque ».
 
 **Messages affichés**
 
-| Situation                         | Message                                            |
-| --------------------------------- | -------------------------------------------------- |
-| Onglets                           | « Cadre », « Bibliothèque », « Envoyer », « Amis » |
-| Nom de la barre (lecture d'écran) | « Navigation principale »                          |
+| Situation                         | Message                                              |
+| --------------------------------- | ---------------------------------------------------- |
+| Onglets                           | « Accueil », « Bibliothèque », « Envoyer », « Amis » |
+| Nom de la barre (lecture d'écran) | « Navigation principale »                            |
 
 **Ce qui n'est pas possible**
 

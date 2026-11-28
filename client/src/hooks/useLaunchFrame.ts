@@ -5,11 +5,11 @@ import { enterFullscreen } from '@/fullscreen.ts'
 import type { PhotoSource } from '@/photoSource.ts'
 import {
   FRAME_PLAY_PATH,
-  type LAUNCHER_BELOW_STATE,
+  type HOME_BELOW_STATE,
   type LIBRARY_BELOW_STATE,
 } from '@/viewerHistory.ts'
 
-type BelowState = typeof LIBRARY_BELOW_STATE | typeof LAUNCHER_BELOW_STATE
+type BelowState = typeof LIBRARY_BELOW_STATE | typeof HOME_BELOW_STATE
 
 const UNSAVED_SOURCE_MESSAGE =
   'Cet appareil ne peut pas retenir ce choix. Choisissez les photos depuis le menu « … » du cadre.'

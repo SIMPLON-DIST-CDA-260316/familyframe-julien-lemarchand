@@ -1,18 +1,18 @@
 import {
+  HouseIcon,
   ImagesIcon,
   type LucideIcon,
-  MonitorIcon,
   SendIcon,
   UserPlusIcon,
   UsersIcon,
 } from 'lucide-react'
 import { useAuth } from '@/auth/AuthContext.ts'
-import { FRAME_LAUNCH_PATH, LIBRARY_PATH } from '@/viewerHistory.ts'
+import { HOME_PATH, LIBRARY_PATH } from '@/viewerHistory.ts'
 
 export type NavItem = { to: string; label: string; icon: LucideIcon }
 
 const MEMBER_ITEMS: NavItem[] = [
-  { to: FRAME_LAUNCH_PATH, label: 'Cadre', icon: MonitorIcon },
+  { to: HOME_PATH, label: 'Accueil', icon: HouseIcon },
   { to: LIBRARY_PATH, label: 'Ma bibliothèque', icon: ImagesIcon },
   { to: '/send', label: 'Envoyer', icon: SendIcon },
   { to: '/friends', label: 'Amis', icon: UsersIcon },

@@ -1,20 +1,20 @@
 import { useLocation, useNavigate } from 'react-router'
 import {
-  isLauncherBelow,
+  isHomeBelow,
   isLibraryBelow,
   LIBRARY_BELOW_STATE,
   LIBRARY_PATH,
   photoPath,
 } from '@/viewerHistory.ts'
 
-// Leaving the frame goes back to the launch page it was started from. Opened from elsewhere, it
+// Leaving the frame goes back to the home page it was started from. Opened from elsewhere, it
 // opens the viewer on the photo that was on screen, or the library when it had no photo to show.
 export function useLeaveFrame(): (photoId: string | null) => void {
   const navigate = useNavigate()
   const location = useLocation()
 
   return (photoId) => {
-    if (isLauncherBelow(location.state)) {
+    if (isHomeBelow(location.state)) {
       navigate(-1)
       return
     }
