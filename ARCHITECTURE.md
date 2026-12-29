@@ -89,6 +89,8 @@ En dev, `CHOKIDAR_USEPOLLING=true` : depuis Windows, un bind mount ne transmet p
 
 Observé : le tout premier push vers un package qui n'existait pas encore a été refusé (`denied`, package créé sans tag) ; relancer le job une fois le package créé a réussi. La cause n'est pas expliquée ; seule la première création est concernée.
 
+Les packages restent **privés** : l'organisation désactive les visibilités publique et interne. Ils héritent des accès du dépôt (« Inherit access from source repository ») : un `docker pull` demande un `docker login ghcr.io` avec un jeton `read:packages` d'une personne qui a accès au dépôt.
+
 `main` et `develop` sont protégées (PR obligatoire, check `test` requis, admins compris), par une règle de protection de branche sur GitHub ; le parcours d'une modification est dans [`CONTRIBUTING.md`](CONTRIBUTING.md#git-flow).
 
 ## Backend

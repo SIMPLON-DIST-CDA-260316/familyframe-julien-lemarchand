@@ -163,7 +163,10 @@ Les tests sont écrits avec **Vitest** plutôt que Jest (même API). La CI se co
 
 ### Les images
 
+Les images sont **privées** : l'organisation Simplon interdit de rendre ses packages publics. Seuls ceux qui ont accès au dépôt (et les owners de l'organisation) peuvent les télécharger, après s'être connectés avec un jeton GitHub (PAT classic, droit `read:packages`) :
+
 ```bash
+docker login ghcr.io -u <utilisateur-github>   # coller le jeton comme mot de passe
 docker pull ghcr.io/simplon-dist-cda-260316/familyframe-julien-lemarchand-api:develop
 docker pull ghcr.io/simplon-dist-cda-260316/familyframe-julien-lemarchand-client:develop
 ```
@@ -185,7 +188,7 @@ Le tout premier push vers un package qui n'existait pas encore a été refusé (
 
 Le brief 3 raconte une mise en production ratée : Bob ne peut pas faire tester son travail sans installer tout le projet, et Alice, l'ops, passe 1 h 30 à défaire à la main une mise à jour qui a cassé la fonctionnalité de Petra.
 
-- **« Ce serait compliqué de mettre en place tout le projet pour tester. »** Avec les images publiées, plus besoin d'installer Node, pnpm ni MongoDB, ni de connaître les commandes de build : il suffit de télécharger les images (`docker pull`) et de les lancer, sans rien compiler. Tout le monde lance exactement le même paquet, celui que la CI a testé.
+- **« Ce serait compliqué de mettre en place tout le projet pour tester. »** Avec les images sur le registry, plus besoin d'installer Node, pnpm ni MongoDB, ni de connaître les commandes de build : il suffit de se connecter au registry de l'équipe, de télécharger les images (`docker pull`) et de les lancer, sans rien compiler. Tout le monde lance exactement le même paquet, celui que la CI a testé.
 - **« 1 h 30 à défaire ce qu'elle avait fait en 5 minutes. »** On ne déploie plus du code (`git pull`, `npm start`), mais une image figée et étiquetée par son commit (`…-api:<sha>`). Revenir en arrière, c'est relancer l'image du commit précédent : une commande, sans toucher au code du serveur. Et comme la CI teste chaque push avant de produire l'image, la régression de Petra aurait été arrêtée avant d'arriver en production.
 
 ## Pour aller plus loin
