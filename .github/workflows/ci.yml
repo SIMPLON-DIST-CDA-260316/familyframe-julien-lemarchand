@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    # L'organisation interdit à ses membres de créer des packages : les images vont dans mon espace
+    # ghcr refuse le push du GITHUB_TOKEN dans l'espace de l'organisation : les images vont dans mon espace
     # personnel (en minuscules, comme l'exige ghcr.io), avec mon jeton (PAT classic, write:packages).
     env:
       IMAGE: ghcr.io/lemarjul/familyframe
