@@ -12,7 +12,7 @@ Projet de formation **Concepteur Développeur d'Applications** (Simplon), axé s
 | Backend  | Node.js, Express, Socket.IO                         |
 | Données  | MongoDB (container Docker ou MongoDB Atlas), Prisma |
 | Images   | Multer, Sharp, Cloudinary                           |
-| DevOps   | Docker, Docker Compose, CI (optionnelle)            |
+| DevOps   | Docker, Docker Compose, GitHub Actions, ghcr.io     |
 
 Architecture, parcours d'une photo et choix techniques : [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
@@ -200,6 +200,40 @@ docker network rm $WEB_NETWORK $DATA_NETWORK
 ```
 
 </details>
+
+## Intégration continue (CI)
+
+Le workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) tourne sur GitHub Actions, sur une machine neuve à chaque fois : personne n'a à se souvenir de lancer les tests.
+
+| Job      | Quand                                                         | Ce qu'il fait                                                                                    |
+| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `test`   | chaque push sur `develop`, chaque PR vers `develop` ou `main` | `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm typecheck`, `pnpm test`                    |
+| `images` | push sur `develop` seulement, et si `test` est vert           | construit les images de prod (stage `main` des Dockerfiles) et les pousse sur le registry GitHub |
+
+Les tests sont écrits avec **Vitest** plutôt que Jest : même API (`describe`, `it`, `expect`), et il lit le TypeScript et l'ESM sans configuration, comme le reste du projet sous Vite.
+
+### Les images
+
+```bash
+docker pull ghcr.io/lemarjul/familyframe-api:develop
+docker pull ghcr.io/lemarjul/familyframe-client:develop
+```
+
+Deux images distinctes, publiques, chacune avec deux tags :
+
+- `develop` suit la branche : il est déplacé à chaque push, pratique pour essayer la dernière version
+- le SHA du commit (`familyframe-api:<sha>`) ne bouge jamais : c'est lui qu'on déploie, et celui qu'on relance pour revenir en arrière
+
+Les images sont dans mon espace personnel (`lemarjul`) et pas dans celui du dépôt : l'organisation Simplon interdit à ses membres de créer des packages (le premier push a été refusé, `denied`). Le `GITHUB_TOKEN` d'un workflow n'écrit que dans l'espace de son dépôt ; la CI se connecte donc avec un jeton personnel (PAT classic, droit `write:packages` seul, expiration 30 jours), rangé dans le secret `GHCR_TOKEN` du dépôt.
+
+### Merge bloqué si les tests échouent
+
+`main` et `develop` sont protégées : on n'y entre que par une PR, et le bouton « Merge » reste bloqué tant que le check `test` n'est pas vert. La règle s'applique aussi aux admins.
+
+### Pourquoi Docker règle les problèmes de Bob et d'Alice
+
+- **« Ce serait compliqué de mettre en place tout le projet pour tester. »** Avec les images publiées, plus besoin d'installer Node, pnpm ni MongoDB, ni de connaître les commandes de build : il suffit de télécharger les images (`docker pull`) et de les lancer avec Docker, par exemple dans un compose où `image:` remplace `build:`. Tout le monde lance exactement le même paquet, celui que la CI a testé.
+- **« 1 h 30 à défaire ce qu'elle avait fait en 5 minutes. »** On ne déploie plus du code (`git pull`, `npm start`), mais une image figée et étiquetée par son commit. Revenir en arrière, c'est relancer l'image du commit précédent : une commande, sans toucher au code du serveur. Et comme la CI teste chaque push avant de produire l'image, la régression de Petra aurait été arrêtée avant d'arriver en production.
 
 ## Démarrage sans Docker
 
