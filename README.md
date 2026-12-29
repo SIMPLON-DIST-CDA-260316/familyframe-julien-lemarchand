@@ -79,15 +79,15 @@ Avec `-f compose.yaml`, seul ce fichier est chargé, sans l'override. On obtient
 
 ### Commandes utiles
 
-| Commande                                                | Rôle                                                         |
-| ------------------------------------------------------- | ------------------------------------------------------------ |
-| `docker compose ps`                                     | état des containers et ports ouverts                         |
-| `docker compose logs -f api`                            | logs de l'API en continu                                     |
-| `docker compose exec api pnpm db:seed`                  | remet la base à zéro avec les comptes de test                |
-| `docker compose exec api pnpm db:studio --browser none` | Prisma Studio sur http://localhost:5555 (dev seulement)      |
-| `docker compose stop` / `docker compose start`          | met en pause / relance les containers                        |
-| `docker compose down`                                   | supprime les containers, la base est gardée dans les volumes |
-| `docker compose down -v`                                | supprime aussi les volumes : base vide au prochain lancement |
+| Commande                                                | Rôle                                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| `docker compose ps`                                     | état des containers et ports ouverts                          |
+| `docker compose logs -f api`                            | logs de l'API en continu                                      |
+| `docker compose exec api pnpm db:seed`                  | remet la base à zéro avec les comptes de test (dev seulement) |
+| `docker compose exec api pnpm db:studio --browser none` | Prisma Studio sur http://localhost:5555 (dev seulement)       |
+| `docker compose stop` / `docker compose start`          | met en pause / relance les containers                         |
+| `docker compose down`                                   | supprime les containers, la base est gardée dans les volumes  |
+| `docker compose down -v`                                | supprime aussi les volumes : base vide au prochain lancement  |
 
 <details>
 <summary>Alternative pédagogique : Docker sans Compose</summary>
