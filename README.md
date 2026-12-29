@@ -46,6 +46,8 @@ Deux fichiers Compose :
 
 Dans les deux cas, avant de démarrer l'API, son `pre_start` prépare la base : `pnpm db:push` crée les index, puis en dev seulement `pnpm db:seed --if-empty` crée les comptes de test si la base est vide.
 
+L'ordre de démarrage suit les healthchecks : l'API attend une base prête à écrire, le client attend une API qui répond sur `/api/health`.
+
 ### Lancer en dev
 
 ```bash
@@ -77,15 +79,15 @@ Avec `-f compose.yaml`, seul ce fichier est chargé, sans l'override. On obtient
 
 ### Commandes utiles
 
-| Commande                                                | Rôle                                                         |
-| ------------------------------------------------------- | ------------------------------------------------------------ |
-| `docker compose ps`                                     | état des containers et ports ouverts                         |
-| `docker compose logs -f api`                            | logs de l'API en continu                                     |
-| `docker compose exec api pnpm db:seed`                  | remet la base à zéro avec les comptes de test                |
-| `docker compose exec api pnpm db:studio --browser none` | Prisma Studio sur http://localhost:5555 (dev seulement)      |
-| `docker compose stop` / `docker compose start`          | met en pause / relance les containers                        |
-| `docker compose down`                                   | supprime les containers, la base est gardée dans les volumes |
-| `docker compose down -v`                                | supprime aussi les volumes : base vide au prochain lancement |
+| Commande                                                | Rôle                                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| `docker compose ps`                                     | état des containers et ports ouverts                          |
+| `docker compose logs -f api`                            | logs de l'API en continu                                      |
+| `docker compose exec api pnpm db:seed`                  | remet la base à zéro avec les comptes de test (dev seulement) |
+| `docker compose exec api pnpm db:studio --browser none` | Prisma Studio sur http://localhost:5555 (dev seulement)       |
+| `docker compose stop` / `docker compose start`          | met en pause / relance les containers                         |
+| `docker compose down`                                   | supprime les containers, la base est gardée dans les volumes  |
+| `docker compose down -v`                                | supprime aussi les volumes : base vide au prochain lancement  |
 
 <details>
 <summary>Alternative pédagogique : Docker sans Compose</summary>
@@ -127,8 +129,9 @@ docker exec $MONGO_CONTAINER_NAME mongosh --eval "rs.initiate()"
 **2a. En dev** : images du stage `dev`, dossiers `src/` montés pour le live reload.
 
 ```powershell
-docker build --target dev -t ff-server:dev ./server
-docker build --target dev -t ff-client:dev ./client
+# contexte = la racine (.) : le lockfile du monorepo y est ; -f désigne le Dockerfile
+docker build --target dev -t ff-server:dev -f server/Dockerfile .
+docker build --target dev -t ff-client:dev -f client/Dockerfile .
 
 docker run -d `
   --network $DATA_NETWORK `
@@ -138,7 +141,7 @@ docker run -d `
   --env-file server/.env `
   -e DATABASE_URL=mongodb://${MONGO_CONTAINER_NAME}:27017/familyframe `
   -e CHOKIDAR_USEPOLLING=true `
-  -v ${PWD}/server/src:/app/src `
+  -v ${PWD}/server/src:/app/server/src `
   ff-server:dev
 
 # l'api fait le pont : on la branche aussi sur web, pour que le client la joigne
@@ -154,15 +157,15 @@ docker run -d `
   -p 5180:5180 `
   -e API_PROXY_TARGET=http://${SERVER_CONTAINER_NAME}:3000 `
   -e CHOKIDAR_USEPOLLING=true `
-  -v ${PWD}/client/src:/app/src `
+  -v ${PWD}/client/src:/app/client/src `
   ff-client:dev
 ```
 
 **2b. En prod** : images du stage `main`, sans montage ni seed.
 
 ```powershell
-docker build -t ff-server:1.0.0 ./server
-docker build -t ff-client:1.0.0 ./client
+docker build -t ff-server:1.0.0 -f server/Dockerfile .
+docker build -t ff-client:1.0.0 -f client/Dockerfile .
 
 # pas de -p : en prod, l'api se joint par le proxy du client (5180/api)
 docker run -d `

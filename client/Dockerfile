@@ -7,17 +7,26 @@ ENV PATH="$PNPM_HOME:$PATH"
 
 WORKDIR /app
 
-COPY package.json ./
+# Le lockfile est celui du monorepo, à la racine : le contexte de build est donc la racine,
+# et on recrée la structure du workspace (racine + dossier client/).
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Le script "prepare" de la racine installe les hooks git (lefthook) : pas de git dans l'image, on le retire.
+RUN npm pkg delete scripts.prepare
+COPY client/package.json client/
+
+WORKDIR /app/client
 
 FROM base AS deps
 
-RUN pnpm install
+# --frozen-lockfile : installe exactement les versions du lockfile, échoue s'il n'est pas à jour.
+# --filter client : seulement les dépendances du client, pas celles du serveur.
+RUN pnpm install --frozen-lockfile --filter client
 
 FROM deps AS dev
 
-COPY tsconfig.json tsconfig.app.json tsconfig.node.json vite.config.ts index.html components.json ./
-COPY public public
-COPY src src
+COPY client/tsconfig.json client/tsconfig.app.json client/tsconfig.node.json client/vite.config.ts client/index.html client/components.json ./
+COPY client/public public
+COPY client/src src
 
 EXPOSE 5180
 
