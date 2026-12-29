@@ -92,7 +92,7 @@ Avec `-f compose.yaml`, seul ce fichier est chargé, sans l'override. On obtient
 <details>
 <summary>Alternative pédagogique : Docker sans Compose</summary>
 
-Les mêmes étapes que le compose, tapées une par une avec la CLI Docker : pour comprendre ce que Compose fait à notre place. Commandes PowerShell, depuis la racine du dépôt, avec `server/.env` déjà rempli.
+Les étapes du compose, tapées une par une avec la CLI Docker : pour comprendre ce que Compose fait à notre place. Sans healthchecks ni `depends_on`, c'est à nous d'attendre qu'un container soit prêt avant de lancer le suivant. Commandes PowerShell, depuis la racine du dépôt, avec `server/.env` déjà rempli.
 
 **0. Variables** (à refaire dans chaque nouveau terminal) : si un nom change, on le change ici seulement.
 
@@ -112,17 +112,19 @@ $CLIENT_CONTAINER_NAME = "ff-client"
 docker network create $WEB_NETWORK
 docker network create $DATA_NETWORK
 
-# la base, en replica set (Prisma en a besoin), données gardées dans un volume nommé
+# la base, en replica set (Prisma en a besoin), données gardées dans deux volumes nommés
+# (distincts de ceux du compose, que Compose préfixe du nom du projet)
 # seulement sur data : le client ne peut pas la joindre
 docker run -d `
   --network $DATA_NETWORK `
   --name $MONGO_CONTAINER_NAME `
   --hostname $MONGO_CONTAINER_NAME `
   -v ff-mongo_data:/data/db `
+  -v ff-mongo_config:/data/configdb `
   mongo:8.3.17 `
   --replSet rs0
 
-# créer le replica set (une seule fois)
+# créer le replica set (une seule fois), après quelques secondes : mongod doit avoir démarré
 docker exec $MONGO_CONTAINER_NAME mongosh --eval "rs.initiate()"
 ```
 
@@ -168,11 +170,13 @@ docker build -t ff-server:1.0.0 -f server/Dockerfile .
 docker build -t ff-client:1.0.0 -f client/Dockerfile .
 
 # pas de -p : en prod, l'api se joint par le proxy du client (5180/api)
+# COOKIE_SECURE=false : servi en http, un cookie Secure ne reviendrait jamais (comme le compose)
 docker run -d `
   --network $DATA_NETWORK `
   --name $SERVER_CONTAINER_NAME `
   --env-file server/.env `
   -e DATABASE_URL=mongodb://${MONGO_CONTAINER_NAME}:27017/familyframe `
+  -e COOKIE_SECURE=false `
   ff-server:1.0.0
 
 docker network connect $WEB_NETWORK $SERVER_CONTAINER_NAME
@@ -196,7 +200,7 @@ Sans `--target`, `docker build` prend le dernier stage du Dockerfile (`main`).
 docker stop $CLIENT_CONTAINER_NAME $SERVER_CONTAINER_NAME $MONGO_CONTAINER_NAME
 docker container rm $CLIENT_CONTAINER_NAME $SERVER_CONTAINER_NAME $MONGO_CONTAINER_NAME
 docker network rm $WEB_NETWORK $DATA_NETWORK
-# docker volume rm ff-mongo_data   # seulement pour repartir d'une base vide
+# docker volume rm ff-mongo_data ff-mongo_config   # seulement pour repartir d'une base vide
 ```
 
 </details>
@@ -221,10 +225,10 @@ docker pull ghcr.io/lemarjul/familyframe-client:develop
 
 Deux images distinctes, publiques, chacune avec deux tags :
 
-- `develop` suit la branche : il est déplacé à chaque push, pratique pour essayer la dernière version
+- `develop` suit la branche (le brief proposait `dev` ; le tag porte ici le nom exact de la branche) : il est déplacé à chaque push, pratique pour essayer la dernière version
 - le SHA du commit (`familyframe-api:<sha>`) ne bouge jamais : c'est lui qu'on déploie, et celui qu'on relance pour revenir en arrière
 
-Les images sont dans mon espace personnel (`lemarjul`) et pas dans celui du dépôt : l'organisation Simplon interdit à ses membres de créer des packages (le premier push a été refusé, `denied`). Le `GITHUB_TOKEN` d'un workflow n'écrit que dans l'espace de son dépôt ; la CI se connecte donc avec un jeton personnel (PAT classic, droit `write:packages` seul, expiration 30 jours), rangé dans le secret `GHCR_TOKEN` du dépôt.
+Les images sont dans mon espace personnel (`lemarjul`) et pas dans celui du dépôt : dans l'espace de l'organisation Simplon, ghcr refuse le push du `GITHUB_TOKEN` (`denied`), même quand le package existe et que le dépôt y a le rôle Admin : un réglage de l'organisation, invisible pour un membre. Le `GITHUB_TOKEN` n'écrit que dans l'espace de son dépôt ; la CI se connecte donc avec un jeton personnel (PAT classic, droit `write:packages` seul, expiration 30 jours, à renouveler sinon le job `images` échoue), rangé dans le secret `GHCR_TOKEN` du dépôt.
 
 ### Merge bloqué si les tests échouent
 
@@ -232,7 +236,9 @@ Les images sont dans mon espace personnel (`lemarjul`) et pas dans celui du dép
 
 ### Pourquoi Docker règle les problèmes de Bob et d'Alice
 
-- **« Ce serait compliqué de mettre en place tout le projet pour tester. »** Avec les images publiées, plus besoin d'installer Node, pnpm ni MongoDB, ni de connaître les commandes de build : il suffit de télécharger les images (`docker pull`) et de les lancer avec Docker, par exemple dans un compose où `image:` remplace `build:`. Tout le monde lance exactement le même paquet, celui que la CI a testé.
+Le brief 3 raconte une mise en production ratée : Bob ne peut pas faire tester son travail sans installer tout le projet, et Alice, l'ops, passe 1 h 30 à défaire à la main une mise à jour qui a cassé la fonctionnalité de Petra.
+
+- **« Ce serait compliqué de mettre en place tout le projet pour tester. »** Avec les images publiées, plus besoin d'installer Node, pnpm ni MongoDB, ni de connaître les commandes de build : il suffit de télécharger les images (`docker pull`) et de les lancer, sans rien compiler. Tout le monde lance exactement le même paquet, celui que la CI a testé.
 - **« 1 h 30 à défaire ce qu'elle avait fait en 5 minutes. »** On ne déploie plus du code (`git pull`, `npm start`), mais une image figée et étiquetée par son commit. Revenir en arrière, c'est relancer l'image du commit précédent : une commande, sans toucher au code du serveur. Et comme la CI teste chaque push avant de produire l'image, la régression de Petra aurait été arrêtée avant d'arriver en production.
 
 ## Démarrage sans Docker
@@ -281,37 +287,26 @@ Créés par le seed (**développement uniquement**, mots de passe publics) :
 
 Le seed efface toutes les photos, sessions et comptes avant de recréer ces deux comptes (les images restent sur Cloudinary, sans référence). Il refuse de tourner avec `NODE_ENV=production`.
 
-Pour une démo, `pnpm db:seed:demo` lance ce seed puis ajoute une famille autour du compte admin : quatre proches (mot de passe `demo-familyframe-dev`), une demande d'ami en attente, une trentaine de photos sur plusieurs jours, des photos reçues dont deux pas encore ouvertes, un historique d'envois et quatre collections. Les images viennent de [Picsum](https://picsum.photos) (licence Unsplash) et sont envoyées une seule fois sur Cloudinary, dans `familyframe/demo` : un second lancement les réutilise.
+Pour une démo, `pnpm db:seed:demo` (avec Docker : `docker compose exec api pnpm db:seed:demo`) lance ce seed puis ajoute une famille autour du compte admin : quatre proches (mot de passe `demo-familyframe-dev`), une demande en attente, une trentaine de photos sur plusieurs jours, des photos reçues dont deux pas encore ouvertes, un historique d'envois et quatre collections. Les images viennent de [Picsum](https://picsum.photos) (licence Unsplash) et sont envoyées une seule fois sur Cloudinary, dans `familyframe/demo` : un second lancement les réutilise.
 
 Quand le schéma change sur une base qui contient déjà des photos, un nouvel index unique peut refuser de se créer. Il faut alors vider la base avant de pousser le schéma :
 
 - avec Docker : `docker compose down -v`, puis relancer
 - sans Docker : `pnpm db:seed` **avant** `pnpm db:push`
 
-### Utilisation
+### Pages
 
-| Service      | URL                                     |
-| ------------ | --------------------------------------- |
-| Connexion    | http://localhost:5180/login             |
-| Bibliothèque | http://localhost:5180                   |
-| Cadre        | http://localhost:5180/frame             |
-| Amis         | http://localhost:5180/friends           |
-| Préférences  | http://localhost:5180/settings          |
-| Invitations  | http://localhost:5180/admin/invitations |
+| Page            | URL                            |
+| --------------- | ------------------------------ |
+| Connexion       | http://localhost:5180/login    |
+| Accueil         | http://localhost:5180          |
+| Ma bibliothèque | http://localhost:5180/library  |
+| Envoyer         | http://localhost:5180/send     |
+| Famille         | http://localhost:5180/friends  |
+| Préférences     | http://localhost:5180/settings |
+| Cadre           | http://localhost:5180/frame    |
 
-Sans session, la bibliothèque et le cadre redirigent vers `/login` ; le cadre se connecte une fois avec un compte et reste connecté tant qu'il est allumé : il recharge ses photos chaque jour, ce qui prolonge la session glissante de 90 jours.
-
-Le cadre (`/frame`) n'affiche que le diaporama : « Mode cadre » le lance en plein écran depuis la bibliothèque ou depuis une photo ouverte ; ✕, Échap ou la sortie du plein écran ramènent à la bibliothèque sur la photo qui était à l'écran. Son menu « … » règle le modèle d'affichage, l'ordre de lecture et la vitesse, retenus par appareil ; on les retrouve dans « Préférences », encart « Cadre de cet appareil ».
-
-Regarder ses photos : dans la bibliothèque, toucher une photo l'ouvre en grand ; balayer ou utiliser les flèches pour passer à la suivante, ✕ ou Échap pour revenir.
-
-Inviter un proche : connecté en admin, ouvrir « Invitations » depuis la bibliothèque, saisir son e-mail et transmettre soi-même le lien obtenu (message, SMS : l'application n'envoie pas d'e-mail). Le lien sert une seule fois, pendant 7 jours ; il ouvre une page où la personne choisit son nom et son mot de passe. Créer les liens depuis l'adresse que la famille utilise (`http://<ip-du-pc>:5180` sur le réseau local), pas depuis `localhost` : le lien reprend l'adresse de la page. Réinviter le même e-mail remplace l'ancien lien.
-
-Ajouter un ami : ouvrir « Amis » depuis la bibliothèque et saisir l'adresse e-mail exacte de son compte FamilyFrame (la personne doit déjà avoir un compte : sinon, demander une invitation à l'admin). Elle voit la demande sous « Demandes reçues » et l'accepte ou la refuse ; une fois acceptée, chacun peut retirer l'autre. Les listes ne se mettent pas à jour toutes seules : recharger la page pour voir la réponse de l'autre.
-
-Envoyer une photo à un ami : dans la bibliothèque ou sur le cadre, le menu « … » d'une photo propose « Envoyer à un ami » ; dans le panneau « Ajouter » de la bibliothèque, choisir un fichier puis « Envoyer à un ami » plutôt que « Ajouter à ma bibliothèque ». Le panneau « Envoyer à des proches » montre les amis acceptés : toucher ceux qui doivent la recevoir, puis « Envoyer à N personnes » ; une notification confirme à qui elle est partie. Un message facultatif (200 caractères au plus) peut l'accompagner. La photo n'entre que chez l'ami, comme une lettre non ouverte : sa bibliothèque annonce « Vous avez 1 nouvelle photo », et « Découvrir » la montre en grand avec « Envoyée par », votre nom et votre message, avant qu'elle rejoigne sa bibliothèque et son cadre. Le cadre affiche la même annonce en haut de l'écran et lance la découverte d'un toucher. Chacun supprime ses photos de son côté : retirer l'ami ou supprimer l'original ne retire pas la photo reçue.
-
-Modifier son compte : « Préférences », dans le menu du compte (l'avatar en haut à droite ; sur mobile, aussi l'onglet « Compte »). Chaque carte de compte a son « Enregistrer » : photo de profil (JPEG, PNG ou WebP, recadrée en carré), nom affiché et mot de passe ; la carte « Cadre de cet appareil » s'applique dès qu'on choisit. L'adresse e-mail ne se modifie pas encore. Changer de mot de passe déconnecte les autres appareils du compte : le cadre revient à la page de connexion à son prochain rechargement des photos (au plus tard le lendemain) ou à sa prochaine reconnexion ; s'y reconnecter avec le nouveau mot de passe.
+Sans session, toutes ces pages (sauf la connexion) redirigent vers `/login`. Ce que chaque page permet de faire, et ses règles : [`docs/produit/`](docs/produit/README.md).
 
 ## Scripts racine
 
