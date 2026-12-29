@@ -57,8 +57,8 @@ Les commandes sont dans le [`README.md`](README.md) ; les schémas dans [`docs/i
 
 - **Deux fichiers** : `compose.yaml` décrit la **production locale** (en http, sur le réseau local) ; `compose.override.yaml`, lu automatiquement par `docker compose up`, y ajoute le dev. `docker compose -f compose.yaml` ignore l'override.
 - **Deux réseaux** : `web` (client ↔ api) et `data` (api ↔ db). Seule l'api est sur les deux : le client ne peut pas joindre la base.
-- **Volumes** : `ff-mongo_data` (`/data/db`) et `ff-mongo_config` (`/data/configdb`) gardent la base entre deux lancements ; `docker compose down -v` les efface.
-- **Images multi-stage** : `base`, `deps`, `dev`, `build`, puis `main`. Le dev s'arrête à `dev`, la production prend `main` ; côté serveur, `main` ne garde que les dépendances de production et `dist/`.
+- **Volumes** : `ff-mongo_data` (`/data/db`) et `ff-mongo_config` (`/data/configdb`), préfixés par Compose du nom du projet (`<projet>_ff-mongo_data` dans `docker volume ls`), gardent la base entre deux lancements ; `docker compose down -v` les efface.
+- **Images multi-stage** : `base`, `deps`, `dev`, `build`, puis `main` (plus `prod-deps` côté serveur). Le dev s'arrête à `dev`, la production prend `main`. Côté serveur, `main` ne garde que `dist/` et les dépendances de production installées par `prod-deps` ; côté client, `main` part de `build` et garde Vite, dont `vite preview` a besoin.
 - **Contexte de build à la racine**, où est le seul `pnpm-lock.yaml` : l'image recrée le workspace et installe avec `--frozen-lockfile --filter <package>`. Sharp et argon2, aux binaires propres à chaque plateforme, sont donc installés dans l'image, jamais copiés depuis Windows.
 
 **Ordre de démarrage** :
@@ -89,7 +89,7 @@ En dev, `CHOKIDAR_USEPOLLING=true` : depuis Windows, un bind mount ne transmet p
 
 Observé : le tout premier push vers un package qui n'existait pas encore a été refusé (`denied`, package créé sans tag) ; relancer le job une fois le package créé a réussi. La cause n'est pas expliquée ; seule la première création est concernée.
 
-`main` et `develop` sont protégées (PR obligatoire, check `test` requis, admins compris) : voir [`CONTRIBUTING.md`](CONTRIBUTING.md#git-flow).
+`main` et `develop` sont protégées (PR obligatoire, check `test` requis, admins compris), par une règle de protection de branche sur GitHub ; le parcours d'une modification est dans [`CONTRIBUTING.md`](CONTRIBUTING.md#git-flow).
 
 ## Backend
 
@@ -115,7 +115,7 @@ Certaines features ajoutent des fichiers à part (validation des entrées, confi
 
 ### Injection de dépendances
 
-Chaque service est construit par une fonction-fabrique qui reçoit ses dépendances, par exemple `createPhotosService({ repository, toFrameJpeg, uploadImage, deleteImage, areFriends, logger })`. `app.ts` assemble tout une fois au démarrage. Un test unitaire passe de fausses implémentations, sans base ni Cloudinary. Une règle reste aussi à un seul endroit : le service photos reçoit `areFriends` du service amis.
+Chaque service est construit par une fonction-fabrique qui reçoit ses dépendances, par exemple `createPhotosService({ repository, toFrameJpeg, uploadImage, deleteImage, areFriends, recordSend, logger })`. `app.ts` assemble tout une fois au démarrage. Un test unitaire passe de fausses implémentations, sans base ni Cloudinary. Une règle reste aussi à un seul endroit : le service photos reçoit `areFriends` du service amis.
 
 ### Erreurs
 
@@ -171,7 +171,7 @@ Le service lève une `AppError` portant un code (`PHOTO_NOT_FOUND`…). Les cont
 4. L'image part chez **Cloudinary** ; **Prisma** enregistre l'identifiant, le propriétaire, le SHA-256 et les dimensions. Si deux envois du même fichier se croisent, l'index unique refuse le second et son image Cloudinary est détruite.
 5. Le serveur émet `photo:new` : le cadre du compte affiche la photo sans rechargement.
 
-**Afficher une photo** : le serveur construit des URL Cloudinary **signées** : la photo limitée à 1920 px, à 1280 px (téléphone) et une miniature carrée de 640 px. Le compte Cloudinary refuse toute transformation non signée : personne ne peut consommer le quota à notre place.
+**Afficher une photo** : le serveur construit des URL Cloudinary **signées** : la photo limitée à 1920 px, à 1280 px (téléphone) et une miniature carrée de 640 px. Le compte Cloudinary refuse toute transformation non signée (réglage « Strict transformations », Settings → Security) : personne ne peut consommer le quota à notre place.
 
 **Envoyer à des proches**
 
@@ -192,7 +192,7 @@ Le service lève une `AppError` portant un code (`PHOTO_NOT_FOUND`…). Les cont
 
 Application React (TypeScript) avec **React Router**, routée dans le navigateur ([`client/src/App.tsx`](client/src/App.tsx)) :
 
-`/login`, `/invite/:token` (publiques) ; `/` (accueil, tableau de bord et lancement du cadre), `/library`, `/send`, `/friends`, `/settings`, `/frame` (diaporama plein écran) ; `/admin/invitations` redirige vers `/friends` ; toute autre adresse affiche une page 404.
+`/login`, `/invite/:token` (publiques) ; `/` (accueil, tableau de bord et lancement du cadre), `/library`, `/send`, `/friends`, `/settings`, `/frame` (diaporama plein écran) ; `/admin/invitations` redirige vers `/friends` ; toute autre adresse affiche une page 404 une fois connecté (sans session, elle mène à `/login`).
 
 - **Providers** : `AuthProvider` (qui est connecté, via `GET /api/auth/me`) enveloppe tout ; une route parente garde les pages connectées (`RequireAuth`, redirection vers `/login`) et y monte les collections et la file d'envoi, partagées par toutes les pages.
 - **Où vivent les choses** : `pages/` (une par route), `components/` (par domaine), `hooks/`, et un module d'appels par ressource (`photosApi.ts`…), en chemins relatifs. Aucun secret côté client.

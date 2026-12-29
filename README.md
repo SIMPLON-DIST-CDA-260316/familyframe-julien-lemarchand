@@ -52,7 +52,7 @@ docker compose -f compose.yaml up -d --build
 
 Ce que vous obtenez :
 
-- des images optimisées : code compilé, dépendances de production seulement, client servi par `vite preview`
+- des images optimisées : code compilé (côté serveur, dépendances de production seulement), client servi par `vite preview`
 - un service en http : le cookie de session n'est pas marqué `Secure` (`COOKIE_SECURE=false`)
 - une base vide : les index sont créés, mais pas de comptes de test
 - seul le port du client (5180) publié : l'API passe par son proxy (`http://localhost:5180/api`), la base n'est pas joignable
@@ -100,7 +100,7 @@ Créés par le seed (**développement uniquement**, mots de passe publics) :
 | admin  | `admin@familyframe.test`  | `admin-familyframe-dev`  |
 | membre | `membre@familyframe.test` | `membre-familyframe-dev` |
 
-Le seed ([commande](#commandes)) efface toutes les photos, sessions et comptes avant de recréer ces deux comptes (les images restent sur Cloudinary, sans référence). Il refuse de tourner avec `NODE_ENV=production`.
+Le seed ([commande](#commandes)) efface toutes les données (photos, envois, invitations, amitiés, collections, sessions et comptes) avant de recréer ces deux comptes (les images restent sur Cloudinary, sans référence). Il refuse de tourner avec `NODE_ENV=production`.
 
 Pour une démo, `docker compose exec api pnpm db:seed:demo` (sans Docker : `pnpm db:seed:demo`) lance ce seed puis ajoute une famille autour du compte admin : quatre proches (mot de passe `demo-familyframe-dev`), une demande en attente, une trentaine de photos sur plusieurs jours, des photos reçues dont deux pas encore ouvertes, un historique d'envois et quatre collections. Les images viennent de [Picsum](https://picsum.photos) (licence Unsplash) et sont envoyées une seule fois sur Cloudinary, dans `familyframe/demo` : un second lancement les réutilise.
 
@@ -148,7 +148,7 @@ Outils de code, sur la machine (après `pnpm install`), que l'application tourne
 | `pnpm test:bruno`               | requêtes Bruno contre l'API lancée, sur le port 3000  |
 | `pnpm test:bruno:prod`          | requêtes Bruno sans compte, via le client (port 5180) |
 
-Un test Bruno suppose « Strict transformations » activé dans Cloudinary (Settings → Security) : voir [`ARCHITECTURE.md`](ARCHITECTURE.md).
+Deux tests Bruno (`account/avatar/05`, `photos/create/01`) supposent « Strict transformations » activé dans Cloudinary (Settings → Security) : le compte refuse alors toute transformation non signée.
 
 ## Intégration continue
 
@@ -173,13 +173,13 @@ Deux images distinctes, chacune avec deux tags :
 - `develop` suit la branche (le brief proposait `dev` ; le tag porte ici le nom exact de la branche) : il est déplacé à chaque push, pratique pour essayer la dernière version
 - le SHA du commit (`…-api:<sha>`) ne bouge jamais : c'est lui qu'on déploie, et celui qu'on relance pour revenir en arrière
 
-Pour les lancer, suivre l'étape « 2b. En prod » de [Docker sans Compose](docs/docker-sans-compose.md) sans les `docker build`, en remplaçant `ff-server:1.0.0` et `ff-client:1.0.0` par ces noms d'images.
+Pour les lancer, suivre les étapes 0, 1 puis « 2b. En prod » de [Docker sans Compose](docs/docker-sans-compose.md), sans les `docker build`, en remplaçant `ff-server:1.0.0` et `ff-client:1.0.0` par ces noms d'images.
 
 Le tout premier push vers un package qui n'existait pas encore a été refusé (`denied`) ; relancé une fois le package créé, il est passé (détails dans [`ARCHITECTURE.md`](ARCHITECTURE.md#intégration-continue)).
 
 ### Merge bloqué si les tests échouent
 
-`main` et `develop` n'acceptent que des PR, et le merge attend le check `test` vert, admins compris : voir [`CONTRIBUTING.md`](CONTRIBUTING.md).
+`main` et `develop` n'acceptent que des PR, et le merge attend le check `test` vert, admins compris (règle de protection de branche sur GitHub). Le parcours d'une modification : [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Réponse au brief 3 (Bob et Alice)
 
