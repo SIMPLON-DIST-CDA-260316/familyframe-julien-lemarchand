@@ -295,7 +295,7 @@ Une feature par dossier (`server/src/features/photos/`, `server/src/features/aut
 
 ## Configuration
 
-- Variables d'environnement lues dans `server/src/config.ts`, qui **échoue au démarrage** si une variable obligatoire manque : `DATABASE_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`.
+- Variables d'environnement validées par un schéma **Zod** dans `server/src/config.ts`, qui **échoue au démarrage** en listant toutes les variables manquantes ou invalides d'un coup, sans jamais recopier leur valeur. Obligatoires : `DATABASE_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`. Facultatives, avec défaut : `PORT` (entier, `3000`), `CLIENT_ORIGIN` (URL, `http://localhost:5180`), `COOKIE_SECURE`. Pour un booléen, `z.stringbool` et non `z.coerce.boolean`, qui lirait `"false"` comme vrai (toute chaîne non vide l'est en JavaScript).
 - `LOG_LEVEL` (`info`, `warn`, `error` ; défaut `info`) et `LOG_FORMAT` (`json`, `pretty` ; défaut `json`) sont facultatives et lues dans `server/src/lib/logger.ts`, pas dans `config.ts` : les tests importent le logger sans fournir les secrets. Une valeur inconnue empêche le démarrage.
 - En local, `server/.env` (non versionné) est chargé par Node (`--env-file-if-exists`) ; la liste des variables attendues est dans `server/.env.example`.
 - `COOKIE_SECURE` (`true`, `false` ; défaut `true`) : `false` retire `Secure` du cookie de session, seulement là où l'appli est servie en http simple (dev, démo sur le réseau local). Le défaut protège : oublier la variable ne fragilise pas un déploiement. Une valeur autre que `true` ou `false` empêche le démarrage.
