@@ -4,10 +4,20 @@ function required(name: string): string {
   return value
 }
 
+// Anything but true or false stops the start: a typo must not silently pick a side.
+function booleanOrDefault(name: string, defaultValue: boolean): boolean {
+  const value = process.env[name]
+  if (!value) return defaultValue
+  if (value === 'true') return true
+  if (value === 'false') return false
+  throw new Error(`Invalid environment variable: ${name} must be true or false`)
+}
+
 export const config = {
   port: Number(process.env.PORT ?? 3000),
   clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5180',
-  isProduction: process.env.NODE_ENV === 'production',
+  // On by default: forgetting the variable must not weaken a deployment.
+  isCookieSecure: booleanOrDefault('COOKIE_SECURE', true),
   databaseUrl: required('DATABASE_URL'),
   cloudinary: {
     cloudName: required('CLOUDINARY_CLOUD_NAME'),

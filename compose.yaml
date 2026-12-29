@@ -40,6 +40,8 @@ services:
     env_file: ./server/.env
     environment:
       - DATABASE_URL=mongodb://db:27017/familyframe
+      # servi en http (pas de proxy HTTPS devant) : un cookie Secure ne reviendrait jamais
+      - COOKIE_SECURE=false
     healthcheck:
       # wget est fourni par alpine ; /api/health répond dès que le serveur écoute
       test: ["CMD", "wget", "-q", "--spider", "http://localhost:3000/api/health"]

@@ -6,8 +6,8 @@ const SESSION_COOKIE_OPTIONS: CookieOptions = {
   // Out of reach of JavaScript: an XSS cannot steal the session.
   httpOnly: true,
   sameSite: 'lax',
-  // Development runs on plain HTTP: a Secure cookie would never come back.
-  secure: config.isProduction,
+  // Off only where the app is served over plain HTTP: a Secure cookie would never come back.
+  secure: config.isCookieSecure,
   path: '/',
 }
 
