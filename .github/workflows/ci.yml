@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # version de pnpm lue dans "packageManager" du package.json racine
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm typecheck
+      - run: pnpm test
+
+  images:
+    needs: test # seulement si les tests sont verts
+    if: github.event_name == 'push' # un push sur develop, pas une PR
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # pousser sur le registry du dépôt (ghcr.io)
+    steps:
+      - uses: actions/checkout@v7
+      # ghcr.io exige un nom en minuscules : ${VAR,,} met la variable en minuscules (bash)
+      - run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }} # jeton créé par GitHub pour ce run, rien à configurer
+      # tag "develop" : suit la branche (écrasé à chaque push) ; tag SHA : figé, pour déployer ou revenir en arrière
+      - run: docker build --target main -f server/Dockerfile -t "$IMAGE-api:develop" -t "$IMAGE-api:$GITHUB_SHA" .
+      - run: docker push --all-tags "$IMAGE-api"
+      - run: docker build --target main -f client/Dockerfile -t "$IMAGE-client:develop" -t "$IMAGE-client:$GITHUB_SHA" .
+      - run: docker push --all-tags "$IMAGE-client"
